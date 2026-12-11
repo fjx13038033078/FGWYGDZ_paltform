@@ -95,6 +95,26 @@ def _stage_blocks(blocks, vols):
                 ):
                     continue
                 grouped[stage][kind].append(b)
+    return _merge_combined_stage(grouped)
+
+
+def _combined_document(blocks):
+    """可研代初设：一份报告同时代替初设，批复也是同一份，应和可研放在同一阶段比较。"""
+    sample = _clean('\n'.join(veto_evidence.text(b)[:400] for b in blocks[:12]))[:900]
+    return bool(re.search(
+        r'可研代初设|可研代初步设计|可行性研究报告[（(]代(?:初步设计|初设)[)）]|可行性研究报告代(?:初步设计|初设)',
+        sample))
+
+
+def _merge_combined_stage(grouped):
+    design, feas = grouped['design'], grouped['feasibility']
+    if design['approval'] or not design['report']:
+        return grouped
+    if not (_combined_document(design['report']) and (_combined_document(feas['approval']) or _combined_document(feas['report']))):
+        return grouped
+    seen = {id(b) for b in feas['report']}
+    feas['report'] = feas['report'] + [b for b in design['report'] if id(b) not in seen]
+    design['report'] = []
     return grouped
 
 
@@ -200,8 +220,8 @@ def _confirmed_pair(approval, report, stage):
     for b in approval:
         compact = _clean(veto_evidence.text(b))
         # 整页 OCR 首页常把机关、文号与正标题放在同一块；只看正文/主送机关之前。
-        head = re.split(r'[：:。；]',compact,maxsplit=1)[0][:215]
-        m = re.search(r'关于([^。；]{4,120}?)(?:可行性研究报告|可研报告|初步设计(?:及概算)?|初设文件)(?:\([^()]{2,18}\))?的?批复',head)
+        head = re.split(r'[：:。；]',compact,maxsplit=1)[0][:260]
+        m = re.search(r'关于([^。；]{4,160}?)(?:可行性研究报告|可研报告|初步设计(?:及概算)?|初设文件)(?:[（(]代(?:初步设计|初设)[)）])?的?批复',head)
         if m:
             titles.append((m[1].strip('《》'), bool(re.search(expected, head[m.end(1):m.end()]))))
     names = {name for name, _ in titles}

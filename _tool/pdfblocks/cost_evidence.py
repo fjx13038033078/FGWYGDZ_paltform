@@ -201,13 +201,59 @@ def _unit_factor(source, target):
     return None
 
 
+def is_road_cost(item):
+    """路基、路面属于道路造价。整本建安费、其他费、预备费不是某一条道路的单价。"""
+    label = flat(item)
+    if re.search(r'建筑安装|第一部分|第二部分|其他费|预备费|设备购置', label):
+        return False
+    return bool(re.search(r'路基|路面|道路工程|村道|田间路|水泥混凝土路|沥青混凝土路', label))
+
+
+def width_fits(rule, width):
+    """按附件2的宽度档判断。1米整进中间档，3.5米整进最宽档。"""
+    if rule.get('width_min') is None:
+        return True
+    if width is None:
+        return False
+    value = Decimal(str(width))
+    low, high = Decimal(str(rule['width_min'])), Decimal(str(rule['width_max']))
+    low_ok = value >= low if rule.get('width_min_inclusive') else value > low
+    high_ok = value <= high if rule.get('width_max_inclusive', True) else value < high
+    return low_ok and high_ok
+
+
+def project_road_widths(blocks):
+    """从正文里找已经写明的道路宽度，不把建议标准里的宽度档当成项目宽度。"""
+    found = []
+    pattern = re.compile(r'(?:路基|路面|道路|硬化)?(?:宽度|路宽)(?:为|约|：|:)?(\d+(?:\.\d+)?)(?:米|m)(?![²³23])')
+    for block in blocks:
+        if block.get('type') != 'text' or ve.policy(block):
+            continue
+        raw = ve.text(block)
+        for match in pattern.finditer(raw):
+            window = raw[max(0, match.start()-12):match.end()+12]
+            if re.search(r'建议|不超过|附件2|＜|<', window):
+                continue
+            found.append(Decimal(match[1]))
+    unique = []
+    for value in found:
+        if value not in unique:
+            unique.append(value)
+    return unique
+
+
 def reference_rules(item, rules):
     label = flat(item)
     # 只归一同一工程对象，保留道路宽度、工程性质等独立适用条件。
-    label = re.sub(r"污水(?:管网|管线|管道)", "污水管道", label)
-    label = re.sub(r"给水管网|供水管线|供水管道", "供水管网", label)
+    label = re.sub(r"污水(?:管网|管线|管道)|雨污排水管网|排水管网", "污水管道", label)
+    label = re.sub(r"给水管网|供水管线|供水管道(?:铺设)?", "供水管网", label)
     label = label.replace("挡墙", "挡土墙")
-    return [r for r in rules if any(term in label for term in r["terms"])]
+    if '林业' in label or '防火' in label:
+        return [rule for rule in rules if any(term in label for term in rule['terms']) and ('林业' in rule.get('name', '') or any('林业' in term or '防火' in term for term in rule['terms']))]
+    matched = [rule for rule in rules if any(term in label for term in rule['terms'])]
+    if not matched and is_road_cost(label):
+        matched = [rule for rule in rules if rule.get('width_min') is not None and any(term in ('道路', '公路') for term in rule['terms'])]
+    return matched
 
 
 def _partial_cost(label):
@@ -223,12 +269,14 @@ def reference_comparisons(price_rows,rules):
             if factor is None:continue
             if rule.get('width_min') is not None:
                 w=row.get('width_m')
-                if w is None or not rule['width_min']<w<=rule['width_max']:continue
+                if not width_fits(rule, w):continue
             actual=Decimal(row['price'])*factor/10000;cap=Decimal(str(rule['max_wan']))
+            band = f"道路宽度{Decimal(str(row.get('width_m'))):g}米，适用{rule['name']}。" if rule.get('width_min') is not None else ''
+            shown = f"{actual:.6f}".rstrip('0').rstrip('.')
             out.append(dict(rule_id=rule['id'],name=rule['name'],actual_wan=float(actual),max_wan=float(cap),
-                unit=rule['unit'],exceeds_reference=actual>cap,advisory_only=True,
-                reason=f"{row['item']}实际单价{actual:.6f}".rstrip('0').rstrip('.')+f"万元/{rule['unit']}，附件2建议参考{cap}万元/{rule['unit']}；"+
-                       ('超过参考，须核当地条件和造价说明' if actual>cap else '未超过参考，仍需核适用条件'),
+                unit=rule['unit'],exceeds_reference=actual>cap,advisory_only=False,
+                reason=f"{row['item']}实际{shown}万元/{rule['unit']}。{band}建议不超过{cap}万元/{rule['unit']}。" +
+                       ('超过建议，不满足。' if actual>cap else '未超过建议。'),
                 calculation=f"{row['price']} 元/{row['unit']} × {decimal_text(factor)} ÷ 10000 = {decimal_text(actual)} 万元/{rule['unit']}",
                 item=row['item'], evidence=row['evidence']))
     return out
@@ -255,8 +303,7 @@ def reference_coverage(rows, comparisons, rules, scope=()):
                else "复合工程需拆分独立单价" if re.search(r"含|包括|及|与|配套", row["item"])
                else "缺有效单价或同一行可复算的工程量和合价" if row["price"] is None
                else "道路宽度缺失或未落入附件参考区间" if any(r.get("width_min") is not None for r in candidates)
-               and not any(r.get("width_min") is not None and row.get("width_m") is not None
-                           and r["width_min"] < row["width_m"] <= r["width_max"] for r in candidates)
+               and not any(width_fits(r, row.get("width_m")) for r in candidates if r.get("width_min") is not None)
                else "计量单位或适用条件未对应")
         pending.append(dict(item=row["item"], reason=why, evidence=row["evidence"]))
     aliases = {"生产道路": "道路", "道路改造与硬化": "道路", "给水工程": "供水管网", "污水管线": "污水管道"}
@@ -271,6 +318,70 @@ def reference_coverage(rows, comparisons, rules, scope=()):
 _WAGE_AMOUNT = re.compile(r"(\d{1,4}(?:\.\d+)?)\s*元\s*[/／]\s*(?:工日|人[·•・/]?日|人[·•・/]?工日)")
 _TRADE = re.compile(r"([\u4e00-\u9fff]{0,9}?(?:特殊岗位(?:人员)?|工种|操作手|司机|技术人员|管理人员|工人|工|员))"
                     r"\s*(?:工资|报酬|单价|标准|为|按|每人每天|每工日|[：:]|\s)*$")
+
+
+def fee_share(blocks):
+    """（工程建设其他费 + 预备费）÷ 项目总投资。超过 10% 为不满足。"""
+    found = {key: [] for key in ('total', 'other', 'reserve', 'basic', 'rise')}
+    patterns = (
+        ('total', r'(?:项目|工程)?总投资(?:额|估算|概算)?'),
+        ('other', r'工程建设其他费(?:用)?'),
+        ('basic', r'基本预备费'),
+        ('rise', r'涨价预备费'),
+        ('reserve', r'预备费'),
+    )
+    for block in blocks:
+        if block.get('type') != 'table' or ve.policy(block):
+            continue
+        cells = (block.get('table') or {}).get('cells') or []
+        for header_index, header in enumerate(cells[:6]):
+            labels = [flat(cell) for cell in header]
+            name_at = next((i for i, label in enumerate(labels) if re.fullmatch(r'(?:(?:单项|分项|工程|项目|分部分项|工程或费用|项目及费用|工程及费用)名称|工程项目及费用|工程项目|名称)', label)), None)
+            amount_at = next((i for i, label in enumerate(labels) if re.fullmatch(r'(?:金额|合价|合计|总价|投资额)(?:\([^)]*\))?', label)), None)
+            if name_at is None or amount_at is None:
+                continue
+            page_unit = '万元' if '万元' in labels[amount_at] else '元' if '元' in labels[amount_at] else None
+            for row_number, row in enumerate(cells[header_index + 1:], header_index + 2):
+                if max(name_at, amount_at) >= len(row):
+                    continue
+                label, raw_amount = flat(row[name_at]), str(row[amount_at] or '')
+                amount = money(raw_amount, labels[amount_at], page_unit)
+                if amount is None:
+                    continue
+                for key, pattern in patterns:
+                    if re.fullmatch(pattern, label):
+                        found[key].append(dict(amount=amount, label=label, evidence=dict(ve.ref(block, ' | '.join(str(v or '') for v in row)), row=row_number)))
+                        break
+            break
+
+    def one(rows, prefer_largest=False):
+        if not rows:
+            return None
+        return max(rows, key=lambda item: item['amount']) if prefer_largest else rows[0]
+
+    totals = [item for item in found['total'] if item['label'].startswith('项目')] or found['total']
+    total = one(totals, prefer_largest=True)
+    other = one(found['other'])
+    reserve_rows = found['reserve'] or found['basic'] + found['rise']
+    if found['reserve']:
+        reserve_amount = one(found['reserve'])['amount']
+        reserve_evidence = [one(found['reserve'])['evidence']]
+    elif found['basic'] or found['rise']:
+        reserve_amount = sum((item['amount'] for item in found['basic'] + found['rise']), Decimal(0))
+        reserve_evidence = [item['evidence'] for item in found['basic'] + found['rise']]
+    else:
+        reserve_amount, reserve_evidence = None, []
+    missing = [name for name, value in (('项目总投资', total), ('工程建设其他费', other), ('预备费', reserve_amount)) if value is None]
+    if missing:
+        return dict(status='manual', reason='还没从投资表里同时找到' + '、'.join(missing) + '，不能计算（其他费+预备费）占项目总投资的比例。', evidence=[])
+    share = (other['amount'] + reserve_amount) / total['amount']
+    other_wan, reserve_wan, total_wan = (value / Decimal(10000) for value in (other['amount'], reserve_amount, total['amount']))
+    percent = share * 100
+    formula = f'({decimal_text(other_wan)} + {decimal_text(reserve_wan)}) ÷ {decimal_text(total_wan)} = {percent:.2f}%'
+    over = share > Decimal('0.1')
+    reason = formula + '。建议不超过10%。' + ('超过10%，不满足。' if over else '未超过10%。')
+    return dict(status='fail' if over else 'pass', reason=reason, percent=float(percent),
+                evidence=[other['evidence'], *reserve_evidence, total['evidence']])
 
 
 def wage_rates(blocks, price_rows=()):

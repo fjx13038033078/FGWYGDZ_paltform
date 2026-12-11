@@ -771,7 +771,9 @@
           "id": "MAY2026-C4",
           "name": "供水管网",
           "terms": [
-            "供水管网"
+            "供水管网",
+            "供水管道",
+            "供水管道铺设"
           ],
           "max_wan": 0.11,
           "unit": "米",
@@ -782,7 +784,10 @@
           "id": "MAY2026-C5",
           "name": "污水管道",
           "terms": [
-            "污水管道"
+            "污水管道",
+            "雨污排水管网",
+            "排水管网",
+            "雨水管网"
           ],
           "max_wan": 0.11,
           "unit": "米",
@@ -791,45 +796,57 @@
         },
         {
           "id": "MAY2026-C6",
-          "name": "道路窄路",
+          "name": "道路改建或新建（宽度＜1米）",
           "terms": [
             "道路",
-            "公路"
+            "公路",
+            "路基",
+            "路面"
           ],
           "max_wan": 20,
           "unit": "公里",
           "source": "附件2",
-          "advisory_only": true,
+          "advisory_only": false,
           "width_min": 0,
-          "width_max": 1
+          "width_max": 1,
+          "width_min_inclusive": false,
+          "width_max_inclusive": false
         },
         {
           "id": "MAY2026-C7",
-          "name": "道路中宽",
+          "name": "道路改建或新建（1米≤宽度＜3.5米）",
           "terms": [
             "道路",
-            "公路"
+            "公路",
+            "路基",
+            "路面"
           ],
           "max_wan": 52.5,
           "unit": "公里",
           "source": "附件2",
-          "advisory_only": true,
+          "advisory_only": false,
           "width_min": 1,
-          "width_max": 3.5
+          "width_max": 3.5,
+          "width_min_inclusive": true,
+          "width_max_inclusive": false
         },
         {
           "id": "MAY2026-C8",
-          "name": "道路宽路",
+          "name": "道路改建或新建（3.5米≤宽度≤4.5米）",
           "terms": [
             "道路",
-            "公路"
+            "公路",
+            "路基",
+            "路面"
           ],
           "max_wan": 75,
           "unit": "公里",
           "source": "附件2",
-          "advisory_only": true,
+          "advisory_only": false,
           "width_min": 3.5,
-          "width_max": 4.5
+          "width_max": 4.5,
+          "width_min_inclusive": true,
+          "width_max_inclusive": true
         },
         {
           "id": "MAY2026-C9",
@@ -844,12 +861,13 @@
         },
         {
           "id": "MAY2026-C10",
-          "name": "小桥",
+          "name": "小型桥梁",
           "terms": [
+            "小型桥梁",
             "小桥"
           ],
           "max_wan": 60,
-          "unit": "延米",
+          "unit": "座",
           "source": "附件2",
           "advisory_only": true
         },
@@ -923,9 +941,21 @@
           "advisory_only": true
         },
         {
-          "id": "MAY2026-C17",
-          "name": "林业防火通道",
+          "id": "MAY2026-C18",
+          "name": "涵洞",
           "terms": [
+            "涵洞"
+          ],
+          "max_wan": 15,
+          "unit": "座",
+          "source": "附件2",
+          "advisory_only": false
+        },
+        {
+          "id": "MAY2026-C17",
+          "name": "林业生产道路",
+          "terms": [
+            "林业生产道路",
             "林业防火通道"
           ],
           "max_wan": 75,

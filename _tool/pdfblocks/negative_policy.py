@@ -123,7 +123,8 @@ def reference_costs(blocks):
                 continue
             if rule.get('width_min') is not None:
                 width = _measure(text, r'(?:道路|公路|路面)', r'(?:路宽|宽度)', header, row)
-                if width is None or not (width > rule['width_min'] and width <= rule['width_max']):
+                import cost_evidence
+                if width is None or not cost_evidence.width_fits(rule, width):
                     continue
             value = None
             calculation = None

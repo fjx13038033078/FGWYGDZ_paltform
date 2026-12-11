@@ -141,6 +141,12 @@ def v7(blocks, volumes=None):
     if not wages:
         wage_checks.append(_check("V7-4", "工日报酬标准", "advisory", "未定位工日报酬标准。", wage_rates=[], required=False, affects_decision=False))
 
+    # 路基、路面没有单独写宽度时，用正文里已经检出的那一个道路宽度选档。
+    road_widths = cost_evidence.project_road_widths(blocks)
+    if len(road_widths) == 1:
+        for row in cost_rows:
+            if row.get('width_m') is None and cost_evidence.is_road_cost(row['item']):
+                row['width_m'] = float(road_widths[0])
     # 3) 参考造价只比较已明确的单项单价，不用总投资或行内最大数字猜金额。
     cap_breaches = []
     cap_advisories = []
@@ -219,11 +225,16 @@ def v7(blocks, volumes=None):
                             f'万元/{ref["unit"]}', ref['evidence'], result=actual, original=cap,
                             difference=actual-cap, basis=f"附件2建议参考价，{ref['name']}"))
     pending = cost_evidence.reference_coverage(cost_rows, comparisons_may, rules, scope)
+    if len(road_widths) > 1:
+        shown = '、'.join(f'{value:g}' for value in road_widths)
+        for entry in pending:
+            if '宽度' in entry['reason']:
+                entry['reason'] = f'正文检出多个道路宽度（{shown}米），不能确定这条该用哪一档'
     over = [entry for entry in comparisons_may if entry["exceeds_reference"]]
     compared_text = "；".join(e["reason"].replace("未超过参考，仍需核适用条件", "未超出附件2参考金额") for e in comparisons_may)
     pending_text = "；".join(dict.fromkeys(f"{e['item']}（{e['reason']}）" for e in pending))
     checks[2].update(title="附件2分项金额比对",
-                     status="pass" if comparisons_may and not over and not pending else "manual",
+                     status="fail" if over else "pass" if comparisons_may and not pending else "manual",
                      reason=(compared_text or "尚未取得附件2同分项、同单位及同适用条件的可比金额。") +
                      (f" 待核分项为{pending_text}。" if pending_text else ""),
                      evidence=_unique(e["evidence"] for e in comparisons_may + pending))
@@ -234,9 +245,24 @@ def v7(blocks, volumes=None):
         summary = f"已比对 {len(comparisons_may)} 项，{len(over)} 项超过附件2参考金额，{len(pending)} 条待核。"
         if not comparisons_may:
             summary += " 当前无法确认附件2金额符合要求。"
-    checks.append(_check("V7-5", "附件2金额比对结论", checks[2]["status"], summary,
-                         required=False, affects_decision=False))
-    return _result('manual',reason,checks,risk_tier='high_risk' if alerts else 'manual',
+    conclusion = 'fail' if over else checks[2]['status']
+    checks.append(_check("V7-5", "附件2金额比对结论", conclusion, summary,
+                         required=False, affects_decision=bool(over)))
+    share = cost_evidence.fee_share(blocks)
+    checks.append(_check('V7-6', '其他费和预备费占项目总投资', share['status'], share['reason'], share['evidence']))
+    if share.get('percent') is not None:
+        traces.append(trace('其他费和预备费占比', '（工程建设其他费+预备费）/项目总投资', share['reason'], '%',
+                            share['evidence'][0] if share['evidence'] else {}, basis='建议不超过10%'))
+    if share['status'] == 'fail' or over:
+        final = 'fail'
+        reason = share['reason'] if share['status'] == 'fail' else reason
+        if over:
+            reason = '有分项超过附件2建议价。' + reason
+    elif share['status'] == 'pass' and checks[2]['status'] == 'pass':
+        final = 'pass'
+    else:
+        final = 'manual'
+    return _result(final, reason, checks, risk_tier='high_risk' if alerts or final == 'fail' else 'manual',
                    benchmark_alerts=alerts,benchmark_check=benchmark_check,
                    policy_reference_comparisons=comparisons_may,
                    calculation_evidence=traces,

@@ -68,9 +68,10 @@ def classify(text: str):
         return "qita", "专家意见"
     if RE_CS_START.search(head) or re.search(r"概算汇总表|概算表|估算表|工程分布图|大样图|配图", head):
         return "cs_design", "概算/图纸"
-    if RE_KY_STRONG.search(head) and "代初步设计" in head:
+    # 报告和批复都写「可研代初设」时，正文仍归可研，不拆成没有单独初设批复的初设卷。
+    if re.search(r"可行性研究|可研报告|可研代", head) and re.search(r"代初步设计|代初设", head):
         return "ky_text", "可研封面（代初设）"
-    if "代初步设计" in head:
+    if "代初步设计" in head or "代初设" in head:
         return "cs_design", "初设扉页"
     if re.match(r"^(目\s*录|第[一二三四五六七八九十]+章)", head):
         return "ky_text", "可研目录/章节"

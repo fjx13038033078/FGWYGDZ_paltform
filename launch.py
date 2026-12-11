@@ -58,13 +58,18 @@ def normalize_url(url):
 
 def machine_offset(key_count=KEY_COUNT):
     """用 Windows 自己的机器标识决定从第几把钥匙开始，不需要用户输入。"""
-    identity = ""
-    try:
-        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Cryptography") as reg:
-            identity, _kind = winreg.QueryValueEx(reg, "MachineGuid")
-    except OSError:
+    # 只有模拟多台电脑的脚本会设置这项。平时双击启动不会设置，仍用本机标识。
+    forced = os.environ.get("VETO_MACHINE_ID", "").strip()
+    if forced:
+        identity = forced
+    else:
         identity = ""
-    identity = str(identity or os.environ.get("COMPUTERNAME") or "local").strip()
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Cryptography") as reg:
+                identity, _kind = winreg.QueryValueEx(reg, "MachineGuid")
+        except OSError:
+            identity = ""
+        identity = str(identity or os.environ.get("COMPUTERNAME") or "local").strip()
     digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
     return int(digest, 16) % key_count
 
