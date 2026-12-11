@@ -1,0 +1,1353 @@
+{
+ "meta": {
+  "name": "山西省以工代赈项目可行性研究报告（或实施方案）参考提纲",
+  "version": 2,
+  "source": "山西省发展和改革委员会 2024-01-10 通知附件",
+  "note": "kind: cover/toc/chapter/section/item/table/appendix；required=false 表示提示项"
+ },
+ "nodes": [
+  {
+   "id": "cover",
+   "parent": null,
+   "lv": 0,
+   "kind": "cover",
+   "title": "封面",
+   "aliases": [],
+   "required": true,
+   "fields": [
+    "项目名称",
+    "建设单位",
+    "编制单位",
+    "日期"
+   ]
+  },
+  {
+   "id": "toc",
+   "parent": null,
+   "lv": 0,
+   "kind": "toc",
+   "title": "目录",
+   "aliases": [
+    "目次"
+   ],
+   "required": false
+  },
+  {
+   "id": "c1",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第一章 概述",
+   "aliases": [],
+   "required": true,
+   "num": 1
+  },
+  {
+   "id": "c1s1",
+   "parent": "c1",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）项目概况",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c1s1i1",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "项目名称",
+   "aliases": [],
+   "required": true,
+   "note": "项目名称：项目全称及简称。"
+  },
+  {
+   "id": "c1s1i2",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "项目业主",
+   "aliases": [],
+   "required": true,
+   "note": "项目业主：××镇人民政府（或××村村民委员会）"
+  },
+  {
+   "id": "c1s1i3",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "建设地点",
+   "aliases": [],
+   "required": true,
+   "note": "建设地点：××镇××村、××村"
+  },
+  {
+   "id": "c1s1i4",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "建设性质",
+   "aliases": [],
+   "required": true,
+   "note": "建设性质：新建/改建"
+  },
+  {
+   "id": "c1s1i5",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "组织实施方式",
+   "aliases": [],
+   "required": true,
+   "note": "组织实施方式：村民自建/项目业主委托村合作社组织实 施/公开招投标/等"
+  },
+  {
+   "id": "c1s1i6",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "申报类型",
+   "aliases": [],
+   "required": true,
+   "note": "申报类型：常规项目/为重点工程配套的以工代赈项目"
+  },
+  {
+   "id": "c1s1i7",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "赈济模式",
+   "aliases": [],
+   "required": true,
+   "note": "赈济模式：“农村公益性基础设施建设+劳务报酬发放+就"
+  },
+  {
+   "id": "c1s1i8",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "总投资及资金来源",
+   "aliases": [],
+   "required": true,
+   "note": "总投资及资金来源：项目总投资××万元，其中建安费为×× 万元，其他费用××万元，预备费××万元。资金来源为申请中央 以工代赈资金（或省级以工代赈资金）××万元，整合其他资金 ××万元，市级/县级配套资金××万元。"
+  },
+  {
+   "id": "c1s1i9",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "主要建设内容及规模",
+   "aliases": [],
+   "required": true,
+   "note": "主要建设内容及规模：包括新建道路××公里，新建灌溉 渠××公里，新建蓄水池××立方米等。按照资金性质分类如下："
+  },
+  {
+   "id": "c1s1i10",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "建设工期",
+   "aliases": [],
+   "required": true,
+   "note": "建设工期：××个月，以投资计划下达时间为准。"
+  },
+  {
+   "id": "c1s1i11",
+   "parent": "c1s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "前期工作开展情况",
+   "aliases": [],
+   "required": true,
+   "note": "前期工作开展情况：该项目已完成成本测算、效益测算、 项目规划、工程建设内容平面图及点位图设计、工程预算、施工 图纸设计等工作，由有资质的公司编制了项目可行性研究报告 （或实施方案），完成了用地预审及选址意见、水土保持、节能 评估、环境影响评"
+  },
+  {
+   "id": "c1s2",
+   "parent": "c1",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）项目单位概况",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c1s3",
+   "parent": "c1",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）编制依据",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c1s4",
+   "parent": "c1",
+   "lv": 2,
+   "kind": "section",
+   "title": "（四）指导思想",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c1s5",
+   "parent": "c1",
+   "lv": 2,
+   "kind": "section",
+   "title": "（五）建设目标",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c1s6",
+   "parent": "c1",
+   "lv": 2,
+   "kind": "section",
+   "title": "（六）主要结论和建议",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c2",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第二章 项目建设的必要性和可行性",
+   "aliases": [],
+   "required": true,
+   "num": 2
+  },
+  {
+   "id": "c2s1",
+   "parent": "c2",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）项目建设背景",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c2s2",
+   "parent": "c2",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）项目建设必要性",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c2s2i12",
+   "parent": "c2s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "巩固拓展脱贫攻坚成果的需要",
+   "aliases": [],
+   "required": true,
+   "note": "巩固拓展脱贫攻坚成果的需要"
+  },
+  {
+   "id": "c2s2i13",
+   "parent": "c2s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "实施乡村振兴战略的需要",
+   "aliases": [],
+   "required": true,
+   "note": "实施乡村振兴战略的需要"
+  },
+  {
+   "id": "c2s2i14",
+   "parent": "c2s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "促进县域经济发展的需要",
+   "aliases": [],
+   "required": true,
+   "note": "促进县域经济发展的需要"
+  },
+  {
+   "id": "c2s2i15",
+   "parent": "c2s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "推进共同富裕的需要",
+   "aliases": [],
+   "required": true,
+   "note": "推进共同富裕的需要"
+  },
+  {
+   "id": "c2s2i16",
+   "parent": "c2s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "解决群众就业难题的需要",
+   "aliases": [],
+   "required": true,
+   "note": "解决群众就业难题的需要"
+  },
+  {
+   "id": "c2s2i17",
+   "parent": "c2s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "易地搬迁后续扶持的需要",
+   "aliases": [],
+   "required": true,
+   "note": "易地搬迁后续扶持的需要"
+  },
+  {
+   "id": "c2s3",
+   "parent": "c2",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）项目建设可行性",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c2s3i18",
+   "parent": "c2s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "群众反响度高、务工意愿强",
+   "aliases": [],
+   "required": true,
+   "note": "群众反响度高、务工意愿强"
+  },
+  {
+   "id": "c2s3i19",
+   "parent": "c2s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "项目施工难度小，用工需求大",
+   "aliases": [],
+   "required": true,
+   "note": "项目施工难度小，用工需求大"
+  },
+  {
+   "id": "c2s3i20",
+   "parent": "c2s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "产业发展有基础，前景效益好",
+   "aliases": [],
+   "required": true,
+   "note": "产业发展有基础，前景效益好"
+  },
+  {
+   "id": "c2s3i21",
+   "parent": "c2s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "各级重视程度高，配套保障到位",
+   "aliases": [],
+   "required": true,
+   "note": "各级重视程度高，配套保障到位"
+  },
+  {
+   "id": "c2s3i22",
+   "parent": "c2s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "前期工作充分，项目手续完备",
+   "aliases": [],
+   "required": true,
+   "note": "前期工作充分，项目手续完备"
+  },
+  {
+   "id": "c3",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第三章 项目选址与要素保障",
+   "aliases": [],
+   "required": true,
+   "num": 3
+  },
+  {
+   "id": "c3s1",
+   "parent": "c3",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）项目选址",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c3s2",
+   "parent": "c3",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）项目建设条件",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c3s3",
+   "parent": "c3",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）要素保障分析",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c4",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第四章 项目建设方案",
+   "aliases": [],
+   "required": true,
+   "num": 4
+  },
+  {
+   "id": "c4s1",
+   "parent": "c4",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）设计依据",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c4s2",
+   "parent": "c4",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）建设方案",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c4s3",
+   "parent": "c4",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）工程建设方式",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c4s3i23",
+   "parent": "c4s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "明确项目是否采用招标方式进行",
+   "aliases": [],
+   "required": true,
+   "note": "明确项目是否采用招标方式进行。"
+  },
+  {
+   "id": "c4s3i24",
+   "parent": "c4s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "项目建设管理模式",
+   "aliases": ["建设管理模式"],
+   "required": true,
+   "note": "提出项目建设管理模式。如：由于本项目施工难度较低， 工艺简单，受益群众广泛，根据以工代赈项目建设的实际意义，"
+  },
+  {
+   "id": "c4s4",
+   "parent": "c4",
+   "lv": 2,
+   "kind": "section",
+   "title": "（四）项目实施进度",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c4s4i25",
+   "parent": "c4s4",
+   "lv": 3,
+   "kind": "item",
+   "title": "项目建设工期",
+   "aliases": ["施工工期"],
+   "required": true,
+   "note": "明确项目建设工期"
+  },
+  {
+   "id": "c4s4_progress",
+   "parent": "c4s4",
+   "lv": 3,
+   "kind": "item",
+   "title": "建设时间节点与进度安排",
+   "aliases": ["主要时间节点", "进度安排", "时序性安排"],
+   "required": true
+  },
+  {
+   "id": "c5",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第五章 项目总投资及资金筹措",
+   "aliases": [],
+   "required": true,
+   "num": 5
+  },
+  {
+   "id": "c5s1",
+   "parent": "c5",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）主要建设内容及规模",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c5s2",
+   "parent": "c5",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）编制依据及有关规定",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c5s2i26",
+   "parent": "c5s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "编制依据",
+   "aliases": [],
+   "required": true,
+   "note": "编制依据"
+  },
+  {
+   "id": "c5s2i27",
+   "parent": "c5s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "编制说明",
+   "aliases": [],
+   "required": true,
+   "note": "编制说明"
+  },
+  {
+   "id": "c5s3",
+   "parent": "c5",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）总投资及资金筹措方案",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c5s3i28",
+   "parent": "c5s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "工程建设资金规模及筹措渠道",
+   "aliases": [],
+   "required": true,
+   "note": "工程建设资金规模及筹措渠道"
+  },
+  {
+   "id": "c5s3_pay",
+   "parent": "c5s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "劳务报酬发放资金规模及筹措渠道",
+   "aliases": ["劳务报酬资金来源", "劳务报酬筹措渠道"],
+   "required": true
+  },
+  {
+   "id": "c5s3_training",
+   "parent": "c5s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "就业技能培训资金规模及筹措渠道",
+   "aliases": ["培训资金来源", "培训资金筹措"],
+   "required": true
+  },
+  {
+   "id": "c5s3_posts",
+   "parent": "c5s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "公益性岗位设置资金规模及筹措渠道",
+   "aliases": ["公益性岗位资金来源", "公益性岗位资金筹措"],
+   "required": false
+  },
+  {
+   "id": "c5s4",
+   "parent": "c5",
+   "lv": 2,
+   "kind": "section",
+   "title": "（四）项目投资概算（预算）表",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c6",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第六章 项目用工需求和劳务报酬测算",
+   "aliases": [],
+   "required": true,
+   "num": 6
+  },
+  {
+   "id": "c6s1",
+   "parent": "c6",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）项目劳务工程量与机械工程量测算",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c6s2",
+   "parent": "c6",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）项目用工需求分析及劳务报酬测算",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c6s3",
+   "parent": "c6",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）项目拟用工来源分析",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c6s4",
+   "parent": "c6",
+   "lv": 2,
+   "kind": "section",
+   "title": "（四）项目岗前技能培训计划",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c7",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第七章 群众务工组织",
+   "aliases": [],
+   "required": true,
+   "num": 7
+  },
+  {
+   "id": "c7s1",
+   "parent": "c7",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）工作目标",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c7s2",
+   "parent": "c7",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）工作对象",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c7s3",
+   "parent": "c7",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）组织领导",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c7s3i29",
+   "parent": "c7s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "镇级项目领导小组",
+   "aliases": [],
+   "required": true,
+   "note": "镇级项目领导小组"
+  },
+  {
+   "id": "c7s3i30",
+   "parent": "c7s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "村级项目领导小组",
+   "aliases": [],
+   "required": true,
+   "note": "村级项目领导小组"
+  },
+  {
+   "id": "c7s3i31",
+   "parent": "c7s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "其他组织",
+   "aliases": [],
+   "required": true,
+   "note": "其他组织"
+  },
+  {
+   "id": "c7s4",
+   "parent": "c7",
+   "lv": 2,
+   "kind": "section",
+   "title": "（四）工作任务",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c7s4i32",
+   "parent": "c7s4",
+   "lv": 3,
+   "kind": "item",
+   "title": "政策宣传",
+   "aliases": [],
+   "required": true,
+   "note": "政策宣传"
+  },
+  {
+   "id": "c7s4i33",
+   "parent": "c7s4",
+   "lv": 3,
+   "kind": "item",
+   "title": "摸底调查",
+   "aliases": [],
+   "required": true,
+   "note": "摸底调查"
+  },
+  {
+   "id": "c7s4i34",
+   "parent": "c7s4",
+   "lv": 3,
+   "kind": "item",
+   "title": "务工岗位确定",
+   "aliases": [],
+   "required": true,
+   "note": "务工岗位确定"
+  },
+  {
+   "id": "c7s4i35",
+   "parent": "c7s4",
+   "lv": 3,
+   "kind": "item",
+   "title": "招工公告",
+   "aliases": [],
+   "required": true,
+   "note": "招工公告"
+  },
+  {
+   "id": "c7s4i36",
+   "parent": "c7s4",
+   "lv": 3,
+   "kind": "item",
+   "title": "务工群众确定",
+   "aliases": [],
+   "required": true,
+   "note": "务工群众确定"
+  },
+  {
+   "id": "c7s4i37",
+   "parent": "c7s4",
+   "lv": 3,
+   "kind": "item",
+   "title": "培训计划",
+   "aliases": [],
+   "required": true,
+   "note": "培训计划"
+  },
+  {
+   "id": "c7s5",
+   "parent": "c7",
+   "lv": 2,
+   "kind": "section",
+   "title": "（五）监督管理",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c7s5i38",
+   "parent": "c7s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "项目公示",
+   "aliases": [],
+   "required": true,
+   "note": "项目公示"
+  },
+  {
+   "id": "c7s5i39",
+   "parent": "c7s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "争议解决",
+   "aliases": [],
+   "required": true,
+   "note": "争议解决"
+  },
+  {
+   "id": "c7s5i40",
+   "parent": "c7s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "务工监督",
+   "aliases": [],
+   "required": true,
+   "note": "务工监督"
+  },
+  {
+   "id": "c7s5i41",
+   "parent": "c7s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "档案管理",
+   "aliases": [],
+   "required": true,
+   "note": "档案管理"
+  },
+  {
+   "id": "c7s5i42",
+   "parent": "c7s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "群众务工协议",
+   "aliases": [],
+   "required": true,
+   "note": "群众务工协议；"
+  },
+  {
+   "id": "c7s5i43",
+   "parent": "c7s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "项目财务资料",
+   "aliases": [],
+   "required": true,
+   "note": "项目财务资料；"
+  },
+  {
+   "id": "c7s5i44",
+   "parent": "c7s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "竣工决算资料",
+   "aliases": [],
+   "required": true,
+   "note": "竣工决算资料；"
+  },
+  {
+   "id": "c8",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第八章 劳务报酬发放",
+   "aliases": [],
+   "required": true,
+   "num": 8
+  },
+  {
+   "id": "c8s1",
+   "parent": "c8",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）劳务报酬发放标准",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c8s1i45",
+   "parent": "c8s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "技术人员",
+   "aliases": [],
+   "required": false,
+   "note": "技术人员××名。共聘请道路、水利等技术人员××名，按×× 元/人/天计算，预计发放劳务报酬××万元。（若不使用当地群 众，则不计入总用工工日和劳务报酬发放总额）"
+  },
+  {
+   "id": "c8s1i46",
+   "parent": "c8s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "机械操作手",
+   "aliases": [],
+   "required": false,
+   "note": "机械操作手××人。项目建设过程中必要的机械，结合当地 实际予以发放人工工资标准搅拌机人员工资按××元/m³, 运料车 驾驶员××元/m³, 挖机操作员、铲车操作员××元/m³, 预计发放劳 务报酬××万元。（若不使用当地群众，则不计入总用工"
+  },
+  {
+   "id": "c8s1i47",
+   "parent": "c8s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "支木等技术工",
+   "aliases": ["支木工", "支模工"],
+   "required": false,
+   "note": "支木等技术工××人。其中支木工按××元/m³发放劳务报酬； 混凝土摊铺工按××元/m³发放劳务报酬；路面、坡面收光磨面、 切割人工按××元/m³发放劳务报酬，预计发放劳务报酬××万元。"
+  },
+  {
+   "id": "c8s1i48",
+   "parent": "c8s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "小工",
+   "aliases": ["普工", "杂工"],
+   "required": false,
+   "note": "其余小工××人。路基清理、平整、材料转运、养护、塘堰、 渠道等浇筑等小工××人，按××元/人/天计算，预计发放劳务 报酬××万元。"
+  },
+  {
+   "id": "c8s1i49",
+   "parent": "c8s1",
+   "lv": 3,
+   "kind": "item",
+   "title": "特殊岗位",
+   "aliases": ["弱劳力岗位", "半劳力岗位"],
+   "required": false,
+   "note": "设置特殊岗位××人。用于吸纳村域内的弱劳或半劳动力 户，从事力所能及的劳动，如在建设中从事清扫路面，道路洒水 养护等工作，增加其收入来源。按××元/人/天计算，预计发放 劳务报酬××万元。"
+  },
+  {
+   "id": "c8s2",
+   "parent": "c8",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）劳务报酬发放方式",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c8s2i50",
+   "parent": "c8s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "备注中明确务工群众类别",
+   "aliases": [],
+   "required": true,
+   "note": "备注中明确务工群众类别：脱贫人口、易返贫致贫监测对象、 易地搬迁脱贫人口、其他低收入人口、普通群众。"
+  },
+  {
+   "id": "c8s2i51",
+   "parent": "c8s2",
+   "lv": 3,
+   "kind": "item",
+   "title": "备注中明确务工群众类别",
+   "aliases": [],
+   "required": true,
+   "note": "备注中明确务工群众类别：脱贫人口、易返贫致贫监测对象、易地搬迁脱贫人口、其他低收入人口、普通群众。"
+  },
+  {
+   "id": "c8s3",
+   "parent": "c8",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）劳务报酬发放监督管理",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c8s3i52",
+   "parent": "c8s3",
+   "lv": 3,
+   "kind": "item",
+   "title": "评价等次",
+   "aliases": [],
+   "required": true,
+   "note": "评价等次：总分90-100分为优秀，80-89分为良好，70-79分为一般， 70分以下为较差。"
+  },
+  {
+   "id": "c9",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第九章 劳动技能培训",
+   "aliases": [],
+   "required": true,
+   "num": 9
+  },
+  {
+   "id": "c9s1",
+   "parent": "c9",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）培训对象",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c9s2",
+   "parent": "c9",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）培训内容",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c9s3",
+   "parent": "c9",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）培训方式",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c9s4",
+   "parent": "c9",
+   "lv": 2,
+   "kind": "section",
+   "title": "（四）培训时间及要求",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c9s5",
+   "parent": "c9",
+   "lv": 2,
+   "kind": "section",
+   "title": "（五）培训资金来源",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c10",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第十章 公益性岗位设置",
+   "aliases": [],
+   "required": true,
+   "num": 10,
+   "condition": "赈济模式含公益性岗位"
+  },
+  {
+   "id": "c10s1",
+   "parent": "c10",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）岗位开发原则及对象条件",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c10s2",
+   "parent": "c10",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）岗位设置",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c10s3",
+   "parent": "c10",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）考核管理",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c10s4",
+   "parent": "c10",
+   "lv": 2,
+   "kind": "section",
+   "title": "（四）资金来源",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c11",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第十一章 资产折股量化分红",
+   "aliases": [],
+   "required": true,
+   "num": 11,
+   "condition": "赈济模式含资产折股分红"
+  },
+  {
+   "id": "c11s1",
+   "parent": "c11",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）折股量化方式",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c11s2",
+   "parent": "c11",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）分红模式",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c11s3",
+   "parent": "c11",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）村内红利分配",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c11s4",
+   "parent": "c11",
+   "lv": 2,
+   "kind": "section",
+   "title": "（四）分红兑付方式",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c11s5",
+   "parent": "c11",
+   "lv": 2,
+   "kind": "section",
+   "title": "（五）分红资金使用管理",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c11s5i53",
+   "parent": "c11s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "分红低收入人口确定",
+   "aliases": [],
+   "required": true,
+   "note": "分红低收入人口确定"
+  },
+  {
+   "id": "c11s5i54",
+   "parent": "c11s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "分红资金使用管理",
+   "aliases": [],
+   "required": true,
+   "note": "分红资金使用管理"
+  },
+  {
+   "id": "c11s5i55",
+   "parent": "c11s5",
+   "lv": 3,
+   "kind": "item",
+   "title": "公开公示",
+   "aliases": [],
+   "required": true,
+   "note": "公开公示"
+  },
+  {
+   "id": "c12",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第十二章 环境影响分析与节能评价",
+   "aliases": [],
+   "required": true,
+   "num": 12
+  },
+  {
+   "id": "c13",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第十三章 社会稳定风险分析",
+   "aliases": [],
+   "required": true,
+   "num": 13
+  },
+  {
+   "id": "c14",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第十四章 实施效果评价",
+   "aliases": [],
+   "required": true,
+   "num": 14
+  },
+  {
+   "id": "c14s1",
+   "parent": "c14",
+   "lv": 2,
+   "kind": "section",
+   "title": "（一）经济效益",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c14s2",
+   "parent": "c14",
+   "lv": 2,
+   "kind": "section",
+   "title": "（二）社会效益",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c14s3",
+   "parent": "c14",
+   "lv": 2,
+   "kind": "section",
+   "title": "（三）生态效益",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c14s4",
+   "parent": "c14",
+   "lv": 2,
+   "kind": "section",
+   "title": "（四）结论及建议",
+   "aliases": [],
+   "required": true
+  },
+  {
+   "id": "c15",
+   "parent": null,
+   "lv": 1,
+   "kind": "chapter",
+   "title": "第十五章 附表、附图和附件",
+   "aliases": [],
+   "required": true,
+   "num": 15
+  },
+  {
+   "id": "c15appendix",
+   "parent": "c15",
+   "lv": 2,
+   "kind": "appendix",
+   "title": "附表、附图和附件清单",
+   "aliases": [],
+   "required": true,
+   "note": "根据项目实际情况，研究确定并附可行性研究报告必要的附 表、附图以及相关批复要件等。可一并附劳动力摸底汇总表，用 工岗位、数量和劳务报酬发放标准汇总表、项目区产业分布图、 项目区现有产业信息汇总表等。",
+   "items": [
+    "劳动力摸底汇总表",
+    "用工岗位、数量和劳务报酬发放标准汇总表",
+    "项目区产业分布图",
+    "项目区现有产业信息汇总表"
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "t1",
+   "anchor": "c5s4",
+   "kind": "table",
+   "title": "投资概算（预算）表",
+   "aliases": [],
+   "required": true,
+   "key_cols": []
+  },
+  {
+   "id": "t2",
+   "anchor": "c6s1",
+   "kind": "table",
+   "title": "主要工程量测算表",
+   "aliases": [],
+   "required": true,
+   "key_cols": []
+  },
+  {
+   "id": "t3",
+   "anchor": "c6s2",
+   "kind": "table",
+   "title": "用工需求及劳务报酬测算表",
+   "aliases": [],
+   "required": true,
+   "key_cols": []
+  },
+  {
+   "id": "t4",
+   "anchor": "c7s5",
+   "kind": "table",
+   "title": "永久性公示牌",
+   "aliases": [],
+   "required": false,
+   "key_cols": []
+  },
+  {
+   "id": "t5",
+   "anchor": "c8s2",
+   "kind": "table",
+   "title": "用工合同",
+   "aliases": [],
+   "required": false,
+   "key_cols": []
+  },
+  {
+   "id": "t6",
+   "anchor": "c8s2",
+   "kind": "table",
+   "title": "群众务工台账",
+   "aliases": [],
+   "required": false,
+   "key_cols": []
+  },
+  {
+   "id": "t7",
+   "anchor": "c8s2",
+   "kind": "table",
+   "title": "应发劳务报酬村级公示",
+   "aliases": [],
+   "required": false,
+   "key_cols": []
+  },
+  {
+   "id": "t8",
+   "anchor": "c8s2",
+   "kind": "table",
+   "title": "劳务报酬发放台账",
+   "aliases": [],
+   "required": false,
+   "key_cols": []
+  },
+  {
+   "id": "t9",
+   "anchor": "c8s2",
+   "kind": "table",
+   "title": "领款单",
+   "aliases": [],
+   "required": false,
+   "key_cols": []
+  },
+  {
+   "id": "t10",
+   "anchor": "c8s3",
+   "kind": "table",
+   "title": "验收综合评价表",
+   "aliases": [],
+   "required": false,
+   "key_cols": []
+  },
+  {
+   "id": "t11",
+   "anchor": "c9s3",
+   "kind": "table",
+   "title": "就业技能培训台账",
+   "aliases": [],
+   "required": false,
+   "key_cols": []
+  }
+ ],
+ "conditions": [
+  {
+   "node": "c10",
+   "when": "赈济模式含公益性岗位",
+   "else": "skip"
+  },
+  {
+   "node": "c11",
+   "when": "赈济模式含资产折股分红",
+   "else": "skip"
+  }
+ ]
+}

@@ -1,0 +1,1212 @@
+<!doctype html>
+<html class="platform-theme" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>评审规则配置工作台</title>
+<link rel="stylesheet" href="/portal.css">
+<style>
+body { background: #f6f7f9; color: #111827; }
+.standalone-header {
+  height: 56px;
+  background: #0f294a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  gap: 14px;
+}
+.standalone-header h1 { font-size: 16px; margin: 0; font-weight: 700; }
+.standalone-header .sub { font-size: 12.5px; opacity: .82; }
+
+/* 单一吸顶二级导航栏：左侧5个Tab + 右侧满分总计徽章 */
+.rules-subnav {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 50px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+}
+.rules-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rules-tabs::-webkit-scrollbar { display: none; }
+.rules-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 13px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.rules-tabs button:hover { color: #0f172a; }
+.rules-tabs button.active {
+  color: #1d4ed8;
+  font-weight: 600;
+  border-bottom-color: #1d4ed8;
+}
+.score-pill {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12.5px;
+  background: #f3f4f6;
+  color: #334155;
+  white-space: nowrap;
+}
+.score-pill.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.score-pill.warn { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+
+main.rules-main {
+  max-width: 1240px;
+  margin: 18px auto 0;
+  padding: 0 24px 88px;
+}
+.pane { display: none; }
+.pane.active { display: block; }
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.card-head h2 { font-size: 15px; font-weight: 700; margin: 0; color: #0f294a; }
+.body { padding: 16px 18px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(170px, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field label { display: block; color: #475569; font-size: 12px; font-weight: 500; margin-bottom: 4px; }
+input[type=text], input[type=number], input[type=search], select, textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  background: #fff;
+  color: #0f172a;
+}
+input:focus, select:focus, textarea:focus { border-color: #1d4ed8; outline: none; box-shadow: 0 0 0 3px #dbeafe; }
+textarea { min-height: 54px; resize: vertical; }
+
+.rule {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  margin: 6px 0;
+  background: #ffffff;
+  transition: border-color .15s;
+}
+.rule:hover { border-color: #cbd5e1; }
+.rule[open] { border-color: #bfdbfe; box-shadow: 0 2px 10px rgba(29, 78, 216, .06); }
+.rule.disabled { opacity: .62; background: #f8fafc; }
+.rule summary {
+  cursor: pointer;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 13.5px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-radius: 10px;
+  list-style: none;
+}
+.rule summary::-webkit-details-marker { display: none; }
+.rule summary::before {
+  content: "▸";
+  color: #64748b;
+  font-size: 12px;
+  transition: transform .15s;
+  display: inline-block;
+  width: 14px;
+}
+.rule[open] summary::before { transform: rotate(90deg); color: #1d4ed8; }
+.rule[open] summary { background: #f8fafc; border-bottom: 1px solid #e2e8f0; border-radius: 10px 10px 0 0; }
+.rule-body { padding: 16px 18px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.badge.pts { background: #ecfdf5; color: #047857; }
+.badge.warn { background: #fff7ed; color: #c2410c; }
+.badge.off { background: #f1f5f9; color: #64748b; }
+.badge.veto { background: #fef2f2; color: #b91c1c; }
+
+.part-box {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 11px 13px;
+  margin: 8px 0;
+  background: #f8fafc;
+}
+.part-head { display: grid; grid-template-columns: 88px 1fr 86px 175px 116px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.part-sub { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: end; }
+.part-keyword-head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; margin-bottom: 4px; }
+.field .part-keyword-head label { margin: 0; }
+.part-keyword-action {
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 1px 6px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.part-keyword-action:hover, .part-keyword-action[aria-pressed=true] { background: #dbeafe; border-color: #93c5fd; }
+.keyword { border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px 12px; margin: 8px 0; background: #f8fafc; }
+.keyword-head { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+.keyword-head input[type=text] { flex: 1; min-width: 160px; }
+.checks { display: flex; gap: 14px; font-size: 13px; align-items: center; flex-wrap: wrap; }
+.checks label { display: flex; align-items: center; gap: 5px; color: #334155; cursor: pointer; }
+.checks input[type=checkbox] { width: auto; accent-color: #1d4ed8; }
+.tip { font-size: 12.5px; color: #64748b; line-height: 1.65; margin: 0 0 12px; }
+.state-box { font-size: 13px; padding: 10px 14px; border-radius: 8px; background: #eff6ff; color: #1e40af; margin-bottom: 12px; border: 1px solid #bfdbfe; }
+.state-box.warn { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+
+/* 专用底部吸顶操作栏（不再使用 .bar，彻底杜绝样式冲突） */
+.rules-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  height: 58px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: none;
+}
+.rules-footer-status {
+  font-size: 13px;
+  color: #334155;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rules-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+table.cmp th, table.cmp td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+table.cmp th { background: #f8fafc; font-weight: 600; color: #475569; }
+.delta-pos { color: #047857; font-weight: 700; }
+.delta-neg { color: #b91c1c; font-weight: 700; }
+
+
+/* 双栏工作台：左侧结构化表单 + 右侧对话式自动填表助手 */
+.rules-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 368px;
+  gap: 0;
+  align-items: start;
+  min-height: calc(100vh - 108px);
+}
+.rules-workspace.chat-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.rules-workspace.chat-collapsed .chat-dock { display: none; }
+main.rules-main {
+  max-width: 1120px;
+  width: 100%;
+  margin: 18px auto 0;
+  padding: 0 22px 88px;
+}
+.chat-dock {
+  position: sticky;
+  top: 50px;
+  height: calc(100vh - 108px);
+  background: #ffffff;
+  border-left: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+}
+.chat-dock-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.chat-dock-head h3 { margin: 0; font-size: 14px; font-weight: 600; color: #111827; }
+.chat-dock-head small { display: block; font-size: 11.5px; color: #6b7280; margin-top: 2px; }
+.chat-prompts {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f3f4f6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chat-chip {
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.35;
+}
+.chat-chip:hover { border-color: #1d4ed8; color: #1d4ed8; background: #eff6ff; }
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f9fafb;
+}
+.chat-msg {
+  max-width: 96%;
+  padding: 9px 11px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: #1d4ed8;
+  color: #ffffff;
+}
+.chat-msg-context { color: #dbeafe; font-size: 11.5px; margin-bottom: 3px; }
+.chat-msg.bot {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+}
+.chat-diff-list {
+  margin: 8px 0 0;
+  padding: 7px 9px;
+  background: #fefce8;
+  border: 1px solid #fde68a;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.chat-diff-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #fde68a;
+}
+.chat-diff-item:last-child { border-bottom: 0; }
+.chat-diff-item .chat-link { flex-shrink: 0; white-space: nowrap; }
+.chat-diff-actions {
+  margin-top: 7px;
+  display: flex;
+  gap: 8px;
+}
+.chat-link {
+  border: 0;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 12px;
+  padding: 0;
+  cursor: pointer;
+}
+.chat-link:hover { text-decoration: underline; }
+.chat-link:disabled { color: #64748b; cursor: default; text-decoration: none; }
+.chat-compose { border-top: 1px solid #e5e7eb; background: #ffffff; }
+.chat-target {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 12px 0;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+.chat-target[hidden] { display: none; }
+.chat-target.unavailable { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+.chat-target .chat-link { flex-shrink: 0; font-size: 16px; line-height: 1; padding: 2px 4px; }
+.chat-form {
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.chat-form textarea {
+  flex: 1;
+  min-height: 38px;
+  max-height: 96px;
+  padding: 7px 9px;
+  font-size: 13px;
+  resize: none;
+  scroll-margin-bottom: 78px;
+}
+@keyframes fieldFlash {
+  0% { background: #fde047; box-shadow: 0 0 0 3px #facc15; }
+  70% { background: #fef9c3; box-shadow: 0 0 0 2px #fde047; }
+  100% { background: #ffffff; box-shadow: none; }
+}
+.chat-filled-flash {
+  animation: fieldFlash 2.2s ease-out;
+}
+@media (max-width: 1120px) {
+  .rules-workspace { grid-template-columns: 1fr; }
+  .chat-dock { position: static; height: 420px; margin-bottom: 84px; border-left: 0; border-top: 1px solid #e5e7eb; }
+}
+
+@media (max-width: 960px) {
+  .grid, .grid-3, .grid-2, .part-head, .part-sub { grid-template-columns: 1fr; }
+  .rules-subnav { padding: 0 14px; flex-wrap: wrap; padding-bottom: 6px; }
+  main.rules-main { padding: 0 14px 96px; }
+  .rules-footer { padding: 8px 14px; height: auto; flex-wrap: wrap; }
+}
+</style>
+<link rel="stylesheet" href="/workbench-theme.css">
+
+<script defer src="/portal.js"></script>
+</head>
+<body>
+<header class="standalone-header">
+  <div>
+    <h1>评审规则配置工作台</h1>
+    <span class="sub">维护 V1–V10、造价基准、取证词典和 AI 复核配置</span>
+  </div>
+  <a class="btn sm" href="/">返回评审工作台</a>
+</header>
+<div class="rules-subnav">
+  <nav class="rules-tabs" id="tabNav">
+
+    <button class="active" data-tab="veto">一票否决规则</button>
+    <button data-tab="benchmarks">阈值、造价基准与词典</button>
+    <button data-tab="ai">AI 引擎与 OCR</button>
+    <button data-tab="sandbox">沙盒试跑对比</button>
+  </nav>
+  <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+
+    <button type="button" class="btn sm" id="toggleChatDock">隐藏对话填表</button>
+  </div>
+</div>
+<div class="rules-workspace" id="rulesWorkspace">
+<main class="rules-main">
+  <!-- TAB 2: VETO RULES -->
+  <section class="pane active" id="pane-veto">
+    <div class="card">
+      <div class="card-head">
+        <h2>一票否决规则（V1–V10）</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="search" id="vetoSearch" placeholder="按编号/标题/关键词筛选…" style="width:210px;padding:6px 10px">
+        </div>
+      </div>
+      <div class="body">
+        <p class="tip">可维护每条否决项的启用状态、关键词组（分别控制脚本/AI）、判定逻辑、政策依据、AI 复核提示词，以及 V2 图纸关键词与 V6 附件尺寸红线（桥宽/路宽/护坡高/管径/批量词）。</p>
+        <div id="vetoRules"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: THRESHOLDS, BENCHMARKS & ALIASES -->
+  <section class="pane" id="pane-benchmarks">
+    <div class="card">
+      <div class="card-head"><h2>规则版本与核心数值阈值</h2></div>
+      <div class="body"><div class="grid" id="thresholds"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>造价与工日工资红线基准（V7 参考）</h2>
+        <button class="btn sm" id="addUnitCap">＋ 新增单位造价红线</button>
+      </div>
+      <div class="body">
+        <p class="tip">基于专家实务评审沉淀的可配置红线：系统会自动检查必查计价文件号、工日单价上限及单位造价上限，超标时标为高风险提示并在 V7 中体现。</p>
+        <div id="costBenchmarks"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>AI 取证范围</h2></div>
+      <div class="body" id="scoringOptions"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>字段抽取同义词与全局语境词典</h2>
+        <button class="btn sm" id="addAlias">＋ 新增字段同义词</button>
+      </div>
+      <div class="body">
+        <div id="aliases"></div>
+        <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0">
+        <div class="grid-2">
+          <div class="field"><label>否定语境排除词（如不得/严禁/禁止，防误杀政策引用）</label><textarea id="negCtx"></textarea></div>
+          <div class="field"><label>测算依据关键词（V10 / 测算证据链用）</label><textarea id="calcBasis"></textarea></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: AI, TABLE RULES & OCR -->
+  <section class="pane" id="pane-ai">
+    <div class="card">
+      <div class="card-head"><h2>AI 复核引擎配置</h2></div>
+      <div class="body">
+        <div id="aiState" class="state-box"></div>
+        <div class="grid-3" id="aiConfig"></div>
+        <p class="tip">密钥仅存于服务端私有目录或环境变量，不在网页回传。规则、造价基准或模型修改后，系统自动计算新指纹使旧 AI 缓存失效。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>扫描页 OCR 引擎状态</h2></div>
+      <div class="body"><div id="ocrState" class="state-box"></div></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SANDBOX PREVIEW -->
+  <section class="pane" id="pane-sandbox">
+    <div class="card">
+      <div class="card-head">
+        <h2>规则沙盒试跑（对比「现行正式规则」与「当前未保存草稿」的核查结果变化）</h2>
+        <button class="btn success" id="runPreview">▶ 用当前编辑中规则试跑对比</button>
+      </div>
+      <div class="body">
+        <p class="tip">勾选下方 1–5 份已解析项目材料，立即实测当前修改后的造价基准或关键词对核查结果的影响。试跑不会覆盖正式配置，满意后再点底部「校验并保存」。</p>
+        <div id="sampleDocList" class="checks" style="margin:10px 0"></div>
+        <div id="previewOut"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<aside class="chat-dock" id="chatDock" aria-label="对话式规则填表助手">
+  <div class="chat-dock-head">
+    <div>
+      <h3>对话修改规则（自动填表）</h3>
+      <small>描述修改需求，或从左侧字段选择具体补词目标</small>
+    </div>
+  </div>
+  <div class="chat-prompts">
+    <button type="button" class="chat-chip" data-prompt="工日单价上限改为 220 元，土地整理造价上限改为 0.25 万/亩">调整工日与造价红线</button>
+    <button type="button" class="chat-chip" data-prompt="中央资金上限改为 1000 万，劳务报酬最低比例改为 35%">调整资金与报酬阈值</button>
+  </div>
+  <div class="chat-log" id="chatLog">
+    <div class="chat-msg bot">修改会先填入草稿，可核对、试跑后再保存。要补充某个子项的命中关键词，请先点该字段旁的「对话补词」，或在消息里写明子项编号。
+
+例如：
+• 工日单价上限调到 220 元
+  </div>
+  <div class="chat-compose">
+    <div class="chat-target" id="chatTarget" hidden>
+      <span id="chatTargetText" aria-live="polite"></span>
+      <button type="button" class="chat-link" id="clearChatTarget" aria-label="清除补词目标" title="清除补词目标">×</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <textarea id="chatInput" rows="2" placeholder="描述要修改的规则，建议注明编号…" aria-label="规则修改指令" aria-describedby="chatTargetText"></textarea>
+      <button type="submit" class="btn primary sm" id="chatSend">自动填表</button>
+    </form>
+  </div>
+</aside>
+</div>
+
+<footer class="rules-footer">
+  <span class="rules-footer-status" id="status">正在读取规则配置…</span>
+  <div class="rules-footer-actions">
+    <a class="btn ghost embed-hide" href="/">返回工作台</a>
+    <input type="file" id="xlsx" accept=".xlsx" hidden>
+    <button type="button" class="btn subtle" id="import">导入 Excel</button>
+    <button type="button" class="btn" id="reload">放弃修改</button>
+    <button type="button" class="btn primary" id="save">校验并保存生效</button>
+  </div>
+</footer>
+
+<script>
+let config=null, aiStatus={}, ocrStatus={}, sampleDocs=[], isDirty=false, draftRevision=0;
+function markDirty(){
+  draftRevision++;
+  if(!isDirty){isDirty=true;const st=$("#status");if(st&&!st.textContent.includes("未保存"))st.textContent="● 有未保存的修改（可先到沙盒试跑对比，满意后点右侧保存）";}
+}
+function notifyParentSaved(){
+  isDirty=false;
+  try{localStorage.setItem("rules-updated-ts",String(Date.now()));}catch(e){}
+  try{if(window.parent!==window)window.parent.postMessage({type:"rules-saved",version:config?.rule_version||""},location.origin);}catch(e){}
+}
+function filterRuleCards(containerId, query){
+  const q=String(query||"").trim().toLowerCase();
+  $$("#"+containerId+" details.rule").forEach(d=>{
+    if(!q){d.hidden=false;return;}
+    const txt=(d.dataset.ruleId+" "+d.textContent).toLowerCase();
+    d.hidden=!txt.includes(q);
+  });
+}
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const split=s=>String(s||"").split(/[、，,\n]+/).map(x=>x.trim()).filter((x,i,a)=>x&&a.indexOf(x)===i);
+
+const thresholdLabels={
+  central_fund_min_wan:"申请中央资金下限（万元）",
+  central_fund_max_wan:"申请中央资金上限（万元）",
+  wage_ratio_min_percent:"劳务报酬占中央资金最低比例（%）",
+  central_to_build_max_percent:"无财评时中央占建安上限（%）",
+  amount_tolerance_wan:"金额比对允许差额（万元）",
+  calculation_deviation_percent:"测算允许偏差（%）",
+  public_notice_min_days:"最短公示期限（天）",
+  negative_context_window_chars:"否定语境检查窗口（字符）",
+};
+const aliasLabels={total:"项目总投资",central:"申请中央资金",wage:"劳务报酬",build:"建安工程费",other:"工程建设其他费用",reserve:"预备费",labor:"吸纳务工人数",resident:"常住人口"};
+const partKindLabels={
+  chapter_exists:"专章/专节存在性",
+  chapter_kw:"专章内要素检查",
+  scope_kw:"范围关键词+扣分词检查",
+  volume_kw:"指定卷别要件检查",
+  table_labor_machine:"工程量表人工/机械分列(表头+工序行)",
+  table_labor_detail:"人工工序数量/单价/金额明细",
+  table_machine_sanity:"机械主导分项异常核查",
+  table_col:"表格必需列检查",
+  table_days_sanity:"工日小数精度检查",
+  table_cross_check:"T1/T3/T4三表勾稽检查",
+  wage_rate_check:"工日单价上限与必查计价文件",
+  focus_group_income:"各重点群体分类增收分析",
+  resident_pop_check:"项目村常住人口口径与重点群体摸底",
+  dept_stamp_check:"农业农村/人社/应急/统计部门盖章数据核查",
+  survey_ledger:"项目村务工台账或合作社人员、职责取证",
+  public_notice_check:"公示内容/地点/时限检查",
+  v3_consistency_link:"联动V3批复与正文一致性",
+  v9_consistency_link:"联动V9承接方式一致性",
+  manual:"纯人工勾选",
+  ai_only:"仅AI语义评分",
+};
+const scopeLabels={full:"全本正文",chapter:"本规则专章内",tables:"全部表格",approval:"可研/初设批复卷",yongdi:"用地规划卷",huanping:"环评卷",qita:"其他要件卷"};
+const profileLabels={"":"普通关键词",job_demand:"工种、人数与工时",org_model:"组织模式与职责",staff_assignment:"人员、岗位与遴选",worker_safety:"培训、防护与保险",payee:"向谁支付",pay_supervision:"发放周期、路径与监督"};
+
+$$("#tabNav button").forEach(btn=>btn.onclick=()=>{
+  $$("#tabNav button").forEach(b=>b.classList.remove("active"));
+  $$(".pane").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  $("#pane-"+btn.dataset.tab).classList.add("active");
+});
+
+function sortedRuleEntries(cat){
+  return Object.entries(config.rules).filter(([rid,r])=>{
+    const c=r.category||(rid.startsWith("V")?"否决":"打分");
+    return c===cat;
+  }).sort(([a],[b])=>{
+    const ids=config.review_profile?.display_ids||{};
+    const na=parseInt((ids[a]||a).slice(1),10)||999, nb=parseInt((ids[b]||b).slice(1),10)||999;
+    return na-nb || a.localeCompare(b);
+  });
+}
+
+function updateScoreBadge(){
+  const sEntries=sortedRuleEntries("打分").filter(([,r])=>r.enabled!==false);
+  const sum=sEntries.reduce((acc,[,r])=>acc+Number(r.points||0),0);
+  const el=$("#scoreSumBadge");
+  el.textContent=`启用打分项 ${sEntries.length} 项 · 满分合计 ${Math.round(sum*100)/100} 分`;
+  el.className="score-pill "+(Math.abs(sum-100)<1e-6?"ok":"warn");
+}
+
+function renderRuleCard(rid, r, isScore, openSet){
+  const enabled=r.enabled!==false;
+  const parts=r.score_parts||[];
+  const partsSum=parts.filter(p=>p.enabled!==false).reduce((a,p)=>a+Number(p.points||0),0);
+  const sumOk=!isScore || parts.length===0 || Math.abs(partsSum-Number(r.points||0))<1e-6;
+  let partsHtml="";
+  if(isScore){
+    partsHtml=`
+      <div style="margin:12px 0;padding:12px;background:#f4f8ff;border:1px solid #cfe0f5;border-radius:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+          <b>子评分细则（score_parts）<span class="badge ${sumOk?'pts':'warn'}">子项合计 ${Math.round(partsSum*100)/100} / 本项满分 ${r.points||0} 分</span></b>
+          <button type="button" class="btn sm primary" data-add-part="${rid}">＋ 新增子评分点</button>
+        </div>
+        ${parts.map((p,pi)=>`
+          <div class="part-box">
+            <div class="part-head">
+              <input type="text" data-p="${rid}|${pi}|id" value="${esc(p.id||rid+'-'+(pi+1))}" placeholder="子项ID">
+              <input type="text" data-p="${rid}|${pi}|label" value="${esc(p.label||'')}" placeholder="子评分点名称">
+              <input type="number" step="0.5" min="0" data-p="${rid}|${pi}|points" value="${esc(p.points??0)}" placeholder="分值">
+              <select data-p="${rid}|${pi}|kind">${Object.entries(partKindLabels).map(([k,v])=>`<option value="${k}" ${(p.kind||'scope_kw')===k?'selected':''}>${esc(v)}</option>`).join("")}</select>
+              <select data-p="${rid}|${pi}|scope">${Object.entries(scopeLabels).map(([k,v])=>`<option value="${k}" ${(p.scope||'full')===k?'selected':''}>${esc(v)}</option>`).join("")}</select>
+              <div style="display:flex;gap:6px;align-items:center">
+                <label style="font-size:12px;white-space:nowrap"><input type="checkbox" style="width:auto" data-pb="${rid}|${pi}|enabled" ${p.enabled!==false?'checked':''}>启用</label>
+                <button type="button" class="btn sm danger" data-del-part="${rid}|${pi}">删</button>
+              </div>
+            </div>
+            <div class="part-sub">
+              <div class="field">
+                <div class="part-keyword-head">
+                  <label for="part-keywords-${esc(rid)}-${pi}">命中关键词（顿号分隔）</label>
+                  <button type="button" class="part-keyword-action" data-chat-keyword aria-pressed="false" aria-label="对话补词：${esc(p.id||rid+'-'+(pi+1))} 命中关键词">对话补词</button>
+                </div>
+                <input type="text" id="part-keywords-${esc(rid)}-${pi}" data-pl="${rid}|${pi}|keywords" value="${esc((p.keywords||[]).join('、'))}">
+              </div>
+              <div class="field"><label>必备短语（缺则酌减）</label><input type="text" data-pl="${rid}|${pi}|required_phrases" value="${esc((p.required_phrases||[]).join('、'))}"></div>
+              <div class="field"><label>扣分风险词（命中扣分）</label><input type="text" data-pl="${rid}|${pi}|penalty_keywords" value="${esc((p.penalty_keywords||[]).join('、'))}"></div>
+            </div>
+            <div class="grid-3" style="margin-top:6px">
+              ${p.kind==="chapter_kw"?`<div class="field"><label>专章事实核查（须有具体安排）</label><select data-p="${rid}|${pi}|evidence_profile">${Object.entries(profileLabels).map(([k,v])=>`<option value="${k}" ${(p.evidence_profile||'')===k?'selected':''}>${esc(v)}</option>`).join("")}</select></div>`:""}
+              <div class="field"><label>最少命中词数 (min_hits)</label><input type="number" min="1" step="1" data-pn="${rid}|${pi}|min_hits" value="${esc(p.min_hits||1)}"></div>
+              <div class="field"><label>风险词扣分值 (penalty_points)</label><input type="number" min="0" step="0.5" data-pn="${rid}|${pi}|penalty_points" value="${esc(p.penalty_points||0)}"></div>
+              <div class="field"><label>该子项 AI 评分说明</label><input type="text" data-p="${rid}|${pi}|ai_prompt" value="${esc(p.ai_prompt||'')}" placeholder="告诉AI该子项如何打分与扣分"></div>
+            </div>
+          </div>
+        `).join("") || '<p class="tip">暂无子评分点（将回退按关键词组平均计分，建议点击右上角新增子评分点）。</p>'}
+      </div>`;
+  }
+
+  let extraVetoHtml="";
+  if(r.drawing_terms!==undefined){
+    extraVetoHtml+=`<div class="field" style="margin:8px 0"><label>图纸取证关键词（V2 专用，留空关闭）</label><textarea data-drawing="${rid}">${esc((r.drawing_terms||[]).join('、'))}</textarea></div>`;
+  }
+  if(r.attachment_conditions){
+    const ac=r.attachment_conditions;
+    extraVetoHtml+=`
+      <div style="margin:10px 0;padding:12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px">
+        <b>负面清单尺寸与批量红线（V6 专用）</b>
+        <div class="grid" style="margin-top:8px">
+          <div class="field"><label>桥宽上限（米）</label><input type="number" step="any" data-ac="${rid}|bridge_width_gt_m" value="${esc(ac.bridge_width_gt_m??4)}"></div>
+          <div class="field"><label>道路宽度上限（米）</label><input type="number" step="any" data-ac="${rid}|road_width_gt_m" value="${esc(ac.road_width_gt_m??6.5)}"></div>
+          <div class="field"><label>护坡高度上限（米）</label><input type="number" step="any" data-ac="${rid}|slope_height_gt_m" value="${esc(ac.slope_height_gt_m??6)}"></div>
+          <div class="field"><label>管涵口径上限（mm）</label><input type="number" step="any" data-ac="${rid}|pipe_diameter_gt_mm" value="${esc(ac.pipe_diameter_gt_mm??600)}"></div>
+        </div>
+        <div class="field" style="margin-top:8px"><label>须核是否批量的词（顿号分隔）</label><textarea data-ac-list="${rid}|batch_required">${esc((ac.batch_required||[]).join('、'))}</textarea></div>
+      </div>`;
+  }
+
+  const kwRows=(r.keyword_groups||[]).map((g,i)=>`
+    <div class="keyword">
+      <div class="keyword-head">
+        <input type="text" data-label="${rid}|${i}" value="${esc(g.label)}" placeholder="关键词组名称">
+        <span class="checks">
+          <label><input type="checkbox" data-script="${rid}|${i}" ${g.script!==false?'checked':''}>用于脚本</label>
+          <label><input type="checkbox" data-ai-kw="${rid}|${i}" ${g.ai!==false?'checked':''}>用于AI</label>
+        </span>
+        <button type="button" class="btn sm danger" data-del-group="${rid}|${i}">删除词组</button>
+      </div>
+      <textarea data-kw="${rid}|${i}" placeholder="多个关键词用顿号、逗号或换行分隔">${esc((g.any||[]).join('、'))}</textarea>
+    </div>`).join("");
+
+  return `<details class="rule ${enabled?'':'disabled'}" data-rule-id="${rid}" ${openSet.has(rid)?'open':''}>
+    <summary>
+      <span>${esc(config.review_profile?.display_ids?.[rid]||rid)}</span>
+      <span>${esc(r.title||'未命名规则')}</span>
+      ${isScore?`<span class="badge pts">满分 ${esc(r.points||0)} 分</span>`:`<span class="badge veto">一票否决</span>`}
+      ${r.group?`<span class="badge">${esc(r.group)}</span>`:''}
+      <span class="badge ${enabled?'':'off'}">${enabled?'已启用':'已停用'}</span>
+      ${isScore && !sumOk?'<span class="badge warn">子项分值之和≠满分</span>':''}
+    </summary>
+    <div class="rule-body">
+      <div class="checks" style="margin-bottom:10px">
+        <label><input type="checkbox" data-rule-enabled="${rid}" ${enabled?'checked':''}><b>启用本规则</b></label>
+        <label><input type="checkbox" data-ai-enabled="${rid}" ${r.ai_enabled!==false?'checked':''}>允许 AI 复核</label>
+      </div>
+      <div class="grid">
+        <div class="field"><label>审查项名称</label><input type="text" data-meta="${rid}|title" value="${esc(r.title||'')}"></div>
+        <div class="field"><label>所属分组</label><input type="text" data-meta="${rid}|group" value="${esc(r.group||'')}"></div>
+        ${isScore
+          ? `<div class="field"><label>满分分值（points）</label><input type="number" step="0.5" min="0" data-pts="${rid}" value="${esc(r.points||0)}"></div>`
+          : `<div class="field"><label>自定义否决默认处理</label><select data-meta="${rid}|fail_mode"><option value="manual" ${(r.fail_mode||'manual')==='manual'?'selected':''}>待核/高风险提示</option><option value="fail" ${r.fail_mode==='fail'?'selected':''}>硬否决候选</option></select></div>`}
+        <div class="field"><label>专章/章节别名（顿号分隔，可留空）</label><input type="text" data-ch="${rid}" value="${esc((r.chapter_aliases||[]).join('、'))}"></div>
+      </div>
+      <div class="field" style="margin-top:8px"><label><b>AI 复核核心指令（ai_prompt，直接发送给大模型）</b></label><textarea data-meta="${rid}|ai_prompt">${esc(r.ai_prompt||'')}</textarea></div>
+      ${partsHtml}
+      ${extraVetoHtml}
+      <div class="grid-2" style="margin-top:8px">
+        <div class="field"><label>审查说明（description）</label><textarea data-meta="${rid}|description">${esc(r.description||'')}</textarea></div>
+        <div class="field"><label>判定逻辑（logic）</label><textarea data-meta="${rid}|logic">${esc(r.logic||'')}</textarea></div>
+        <div class="field"><label>政策依据（basis）</label><textarea data-meta="${rid}|basis">${esc(r.basis||'')}</textarea></div>
+        <div class="field"><label>复核风险（risks）</label><textarea data-meta="${rid}|risks">${esc(r.risks||'')}</textarea></div>
+      </div>
+      <div style="margin-top:10px">
+        <b>关键词组（用于检索原文与 AI 证据定位）</b>
+        ${kwRows}
+        <button type="button" class="btn sm" data-add-group="${rid}">＋ 新增关键词组</button>
+      </div>
+    </div>
+  </details>`;
+}
+
+function render(focusSel){
+  draftRevision++;
+  const openSet=new Set($$("details[data-rule-id][open]").map(el=>el.dataset.ruleId));
+  $("#vetoRules").innerHTML=sortedRuleEntries("否决").map(([rid,r])=>renderRuleCard(rid,r,false,openSet)).join("");
+
+  $("#thresholds").innerHTML='<div class="field"><label>规则版本</label><input id="ruleVersion" value="'+esc(config.rule_version)+'"></div>'+
+    Object.entries(config.thresholds||{}).map(([k,v])=>`<div class="field"><label>${esc(thresholdLabels[k]||k)}</label><input type="number" step="any" data-th="${esc(k)}" value="${esc(v)}"></div>`).join("");
+
+  const bench=config.cost_benchmarks||{required_cost_docs:[],max_daily_wage_yuan:250,unit_cost_caps:[]};
+  $("#costBenchmarks").innerHTML=`
+    <div class="grid-2" style="margin-bottom:10px">
+      <div class="field"><label>必查行业计价依据文件号（顿号分隔，未检出将在 V7 告警）</label><textarea id="reqCostDocs">${esc((bench.required_cost_docs||[]).join('、'))}</textarea></div>
+      <div class="field"><label>工日日工资参考上限（元/工日，超此值在 V7 标高风险）</label><input id="maxDailyWage" type="number" step="10" value="${esc(bench.max_daily_wage_yuan??250)}"></div>
+    </div>
+    <div><b>工程单位造价参考上限</b>
+      ${(bench.unit_cost_caps||[]).map((c,i)=>`
+        <div class="part-box">
+          <div class="grid">
+            <div class="field"><label>工程类型名称</label><input data-cap="${i}|name" value="${esc(c.name||'')}"></div>
+            <div class="field"><label>触发项目关键词（顿号分隔）</label><input data-cap-list="${i}|project_keywords" value="${esc((c.project_keywords||[]).join('、'))}"></div>
+            <div class="field"><label>单位造价上限（万元/单位）</label><input type="number" step="0.01" data-cap-num="${i}|max_wan_per_unit" value="${esc(c.max_wan_per_unit??0.2)}"></div>
+            <div class="field"><label>计量单位（如 亩/km）</label><div style="display:flex;gap:6px"><input data-cap="${i}|unit" value="${esc(c.unit||'亩')}"><button type="button" class="btn sm danger" data-del-cap="${i}">删</button></div></div>
+          </div>
+        </div>`).join("")}
+    </div>`;
+
+  const opts=config.scoring_options||{};
+  $("#scoringOptions").innerHTML=`
+    <div class="checks" style="margin-bottom:10px">
+      <label><input type="checkbox" id="optFullChap" ${opts.ai_full_chapter!==false?'checked':''}>AI 复核全量送审对应专章</label>
+      <label><input type="checkbox" id="optFullTbl" ${opts.ai_full_tables!==false?'checked':''}>AI 复核送审完整表格（含末尾合计与备注列）</label>
+    </div>
+    <div class="field" style="max-width:340px"><label>AI 单题最大上下文预算（字符数，默认 120000）</label><input type="number" step="4000" min="4000" id="optAiMax" value="${esc(opts.ai_max_chars||120000)}"></div>`;
+
+  $("#aliases").innerHTML=Object.entries(config.field_aliases||{}).map(([k,v],i)=>`
+    <div class="grid-2" style="margin-bottom:8px;align-items:start">
+      <div class="field"><label>${esc(aliasLabels[k]||'自定义字段标识')}</label><div style="display:flex;gap:6px"><input data-al-key="${i}" value="${esc(k)}"><button type="button" class="btn sm danger" data-del-al="${i}">删</button></div></div>
+      <div class="field"><label>同义词（顿号分隔）</label><textarea data-al-val="${i}">${esc((v||[]).join('、'))}</textarea></div>
+    </div>`).join("");
+  $("#negCtx").value=(config.negative_context||[]).join("、");
+  $("#calcBasis").value=(config.calculation_basis_terms||[]).join("、");
+
+  config.ai=config.ai||{provider:"DeepSeek",api_url:"https://api.deepseek.com/chat/completions",model:"deepseek-chat"};
+  $("#aiState").textContent=`当前引擎：${aiStatus.provider||config.ai.provider} / ${aiStatus.model||config.ai.model}；接口密钥：${aiStatus.key_configured?'已配置':'未配置（仅脚本审查可用）'}`;
+  $("#aiConfig").innerHTML=[["provider","服务商"],["api_url","接口地址"],["model","模型标识"]].map(([k,lbl])=>`<div class="field"><label>${lbl}</label><input data-ai="${k}" value="${esc(config.ai[k]||'')}"></div>`).join("");
+
+  const osEl=$("#ocrState");
+  osEl.className="state-box "+(ocrStatus.available?"":"warn");
+  osEl.textContent=`OCR 后端：${ocrStatus.engine||'未知'} — ${ocrStatus.note||''}`;
+
+  $("#sampleDocList").innerHTML=sampleDocs.length
+    ? sampleDocs.map((d,i)=>`<label><input type="checkbox" class="sample-doc" value="${esc(d.id)}" ${i<3?'checked':''}>${esc(d.name)}（${d.pages}页）</label>`).join("")
+    : '<span class="tip">暂无已解析项目，请先在首页上传至少 1 份 PDF 后即可在此试跑对比。</span>';
+
+  bindActions();
+  filterRuleCards("vetoRules",$("#vetoSearch").value);
+  reconcileKeywordTargets();
+  if(focusSel){const el=$(focusSel);if(el){el.scrollIntoView({block:"center"});el.focus();}}
+}
+
+function collect(){
+  config.rule_version=$("#ruleVersion").value.trim();
+  $$("[data-th]").forEach(x=>config.thresholds[x.dataset.th]=Number(x.value));
+  $$("[data-ai]").forEach(x=>config.ai[x.dataset.ai]=x.value.trim());
+
+  config.cost_benchmarks={
+    required_cost_docs:split($("#reqCostDocs").value),
+    max_daily_wage_yuan:Number($("#maxDailyWage").value||250),
+    unit_cost_caps:(config.cost_benchmarks?.unit_cost_caps||[]).map((c,i)=>({
+      name:$(`[data-cap="${i}|name"]`)?.value.trim()||c.name,
+      project_keywords:split($(`[data-cap-list="${i}|project_keywords"]`)?.value||""),
+      max_wan_per_unit:Number($(`[data-cap-num="${i}|max_wan_per_unit"]`)?.value||0.2),
+      unit:$(`[data-cap="${i}|unit"]`)?.value.trim()||"亩",
+      note:c.note||"",
+    })).filter(c=>c.name),
+  };
+
+  config.scoring_options={
+    ai_full_chapter:$("#optFullChap").checked,
+    ai_full_tables:$("#optFullTbl").checked,
+    ai_max_chars:Number($("#optAiMax").value||120000),
+  };
+
+  const aliases={};
+  $$("[data-al-key]").forEach(x=>{const k=x.value.trim(),v=$(`[data-al-val="${x.dataset.alKey}"]`).value;if(k)aliases[k]=split(v)});
+  config.field_aliases=aliases;
+  config.negative_context=split($("#negCtx").value);
+  config.calculation_basis_terms=split($("#calcBasis").value);
+
+  $$("[data-rule-enabled]").forEach(x=>config.rules[x.dataset.ruleEnabled].enabled=x.checked);
+  $$("[data-ai-enabled]").forEach(x=>config.rules[x.dataset.aiEnabled].ai_enabled=x.checked);
+  $$("[data-pts]").forEach(x=>config.rules[x.dataset.pts].points=Number(x.value||0));
+  $$("[data-meta]").forEach(x=>{const [r,k]=x.dataset.meta.split("|");config.rules[r][k]=x.value.trim()});
+  $$("[data-ch]").forEach(x=>{const arr=split(x.value);if(arr.length)config.rules[x.dataset.ch].chapter_aliases=arr;else delete config.rules[x.dataset.ch].chapter_aliases});
+  $$("[data-drawing]").forEach(x=>config.rules[x.dataset.drawing].drawing_terms=split(x.value));
+  $$("[data-ac]").forEach(x=>{const [r,k]=x.dataset.ac.split("|");config.rules[r].attachment_conditions[k]=Number(x.value)});
+  $$("[data-ac-list]").forEach(x=>{const [r,k]=x.dataset.acList.split("|");config.rules[r].attachment_conditions[k]=split(x.value)});
+
+  $$("[data-label]").forEach(x=>{const [r,i]=x.dataset.label.split("|");config.rules[r].keyword_groups[+i].label=x.value.trim()});
+  $$("[data-kw]").forEach(x=>{const [r,i]=x.dataset.kw.split("|");config.rules[r].keyword_groups[+i].any=split(x.value)});
+  $$("[data-script]").forEach(x=>{const [r,i]=x.dataset.script.split("|");config.rules[r].keyword_groups[+i].script=x.checked});
+  $$("[data-ai-kw]").forEach(x=>{const [r,i]=x.dataset.aiKw.split("|");config.rules[r].keyword_groups[+i].ai=x.checked});
+
+  $$("[data-p]").forEach(x=>{const [r,i,k]=x.dataset.p.split("|");config.rules[r].score_parts[+i][k]=k==="points"?Number(x.value||0):x.value.trim()});
+  $$("[data-pb]").forEach(x=>{const [r,i,k]=x.dataset.pb.split("|");config.rules[r].score_parts[+i][k]=x.checked});
+  $$("[data-pl]").forEach(x=>{const [r,i,k]=x.dataset.pl.split("|");config.rules[r].score_parts[+i][k]=split(x.value)});
+  $$("[data-pn]").forEach(x=>{const [r,i,k]=x.dataset.pn.split("|");config.rules[r].score_parts[+i][k]=Number(x.value||0)});
+}
+
+function bindActions(){
+  $$("[data-chat-keyword]").forEach(b=>b.onclick=()=>selectKeywordTarget(b));
+  $$("[data-add-part]").forEach(b=>b.onclick=()=>{
+    collect();const rid=b.dataset.addPart;
+    const arr=config.rules[rid].score_parts||(config.rules[rid].score_parts=[]);
+    const ids=new Set(arr.map(p=>normalizePartId(p.id)));
+    let n=arr.length+1;while(ids.has(`${rid}-${n}`))n++;
+    arr.push({id:`${rid}-${n}`,label:"新评分点",points:1,kind:"scope_kw",scope:"full",keywords:[],required_phrases:[],penalty_keywords:[],min_hits:1,penalty_points:0,enabled:true,ai_prompt:""});
+    render(`[data-p="${rid}|${arr.length-1}|label"]`);
+  });
+  $$("[data-del-part]").forEach(b=>b.onclick=()=>{collect();const [r,i]=b.dataset.delPart.split("|");config.rules[r].score_parts.splice(+i,1);render()});
+  $$("[data-add-group]").forEach(b=>b.onclick=()=>{
+    collect();const r=b.dataset.addGroup;
+    const gs=config.rules[r].keyword_groups||(config.rules[r].keyword_groups=[]);
+    gs.push({label:"新关键词组",any:["关键词"],script:true,ai:true,example:""});
+    render(`[data-label="${r}|${gs.length-1}"]`);
+  });
+  $$("[data-del-group]").forEach(b=>b.onclick=()=>{collect();const [r,i]=b.dataset.delGroup.split("|");config.rules[r].keyword_groups.splice(+i,1);render()});
+  $$("[data-del-rule]").forEach(b=>b.onclick=()=>{
+    const r=b.dataset.delRule;
+    if(!confirm(`确定删除规则 ${r} 吗？建议优先取消勾选“启用本规则”保留历史记录。`))return;
+    collect();delete config.rules[r];render();
+  });
+  $$("[data-del-al]").forEach(b=>b.onclick=()=>{collect();const k=Object.keys(config.field_aliases)[+b.dataset.delAl];delete config.field_aliases[k];render()});
+  $$("[data-del-cap]").forEach(b=>b.onclick=()=>{collect();config.cost_benchmarks.unit_cost_caps.splice(+b.dataset.delCap,1);render()});
+  $$("[data-pts],[data-rule-enabled]").forEach(el=>el.onchange=()=>{try{collect()}catch{}});
+}
+
+$("#addUnitCap").onclick=()=>{
+  collect();config.cost_benchmarks.unit_cost_caps.push({name:"新工程类型",project_keywords:["关键词"],max_wan_per_unit:0.5,unit:"亩",note:""});render();
+};
+$("#addAlias").onclick=()=>{
+  collect();let n=1,k="custom_field";while(k in config.field_aliases)k="custom_field_"+(++n);
+  config.field_aliases[k]=["新同义词"];render();
+};
+$("#vetoSearch").oninput=e=>filterRuleCards("vetoRules",e.target.value);
+document.querySelector("main").addEventListener("input",e=>{
+  if(e.target.id==="scoreSearch"||e.target.id==="vetoSearch"||e.target.classList.contains("sample-doc"))return;
+  markDirty();
+  if(e.target.matches('[data-p$="|id"]'))reconcileKeywordTargets();
+  else if(e.target.matches('[data-p$="|label"]'))refreshKeywordTarget();
+});
+document.querySelector("main").addEventListener("change",e=>{
+  if(e.target.id==="scoreSearch"||e.target.id==="vetoSearch"||e.target.classList.contains("sample-doc"))return;
+  markDirty();
+});
+
+$("#runPreview").onclick=async()=>{
+  try{
+    collect();
+    const docs=$$(".sample-doc:checked").map(x=>x.value);
+    if(!docs.length){$("#previewOut").innerHTML='<p class="tip" style="color:#b42318">请先勾选至少 1 份项目材料。</p>';return;}
+    $("#previewOut").innerHTML='<p class="tip">正在用草稿规则并行试跑对比…</p>';
+    const r=await fetch("/api/rules/preview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({config,docs})}).then(x=>x.json());
+    if(!r.ok)throw Error(r.error);
+    $("#previewOut").innerHTML=r.comparisons.map(c=>`
+      <div style="margin-top:14px;border:1px solid #d5e0ee;border-radius:8px;padding:12px">
+        <b>${esc(c.name)}</b>：核查结果对比<span>（${c.changed_count} 项变化）</span>
+        ${c.diffs.length?`<table class="cmp"><thead><tr><th>项</th><th>名称</th><th>原状态</th><th>试跑状态</th><th>试跑理由</th></tr></thead><tbody>
+          ${c.diffs.map(d=>`<tr><td><b>${esc(d.id)}</b></td><td>${esc(d.title)}</td><td>${esc(d.before_status)}</td><td><b>${esc(d.after_status)}</b></td><td>${esc(d.after_reason)}</td></tr>`).join("")}
+        </tbody></table>`:'<p class="tip">本次修改对该项目核查结论及理由无变化。</p>'}
+      </div>`).join("");
+  }catch(e){$("#previewOut").innerHTML='<p class="tip" style="color:#b42318">试跑失败：'+esc(e.message)+'</p>';}
+};
+
+async function load(){
+  const r=await fetch("/api/rules").then(x=>x.json());
+  if(!r.ok)throw Error(r.error);
+  config=r.config;aiStatus=r.ai_status||{};ocrStatus=r.ocr_status||{};sampleDocs=r.sample_docs||[];
+  isDirty=false;
+  render();$("#status").textContent="已载入规则版本 "+config.rule_version;
+}
+$("#reload").onclick=()=>{
+  if(isDirty&&!confirm("确定放弃当前未保存的修改并重新载入吗？"))return;
+  load().catch(e=>$("#status").textContent=e.message);
+};
+$("#import").onclick=()=>$("#xlsx").click();
+$("#xlsx").onchange=async()=>{const f=$("#xlsx").files[0];if(!f)return;try{$("#status").textContent="正在导入并校验 "+f.name+"…";const r=await fetch("/api/rules/import-xlsx?name="+encodeURIComponent(f.name),{method:"POST",headers:{"Content-Type":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"},body:f}).then(x=>x.json());if(!r.ok)throw Error(r.error);config=r.config;render();notifyParentSaved();$("#status").textContent="已从Excel导入 "+r.count+" 项规则并生效。"}catch(e){$("#status").textContent="导入失败："+e.message}finally{$("#xlsx").value=""}};
+$("#save").onclick=async()=>{try{collect();$("#status").textContent="正在校验并保存…";const r=await fetch("/api/rules",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({config})}).then(x=>x.json());if(!r.ok)throw Error(r.error);config=r.config;render();notifyParentSaved();$("#status").textContent="保存成功！新规则已立即生效，工作台已自动同步刷新。"}catch(e){$("#status").textContent="保存失败："+e.message}};
+
+const chatHistory = [];
+const undoSnapshots = [];
+const locatableKeywordChanges = new Set();
+let keywordTarget = null;
+let pressedKeywordAction = null;
+let chatPending = false;
+
+const normalizePartId = value => String(value ?? "").trim().toUpperCase();
+function findRuleCard(ruleId, container){
+  return Array.from(container.querySelectorAll("details[data-rule-id]")).find(d => d.dataset.ruleId === ruleId);
+}
+
+function findPartKeyword(target){
+  const id = normalizePartId(target.part_id);
+  const card = id && $("#scoringRules") && findRuleCard(target.rule_id, $("#scoringRules"));
+  if (!card) return null;
+  const matches = Array.from(card.querySelectorAll('[data-p$="|id"]')).filter(el => normalizePartId(el.value) === id);
+  if (matches.length !== 1) return null;
+  const row = matches[0].closest(".part-box");
+  return {
+    field: row.querySelector('[data-pl$="|keywords"]'),
+    button: row.querySelector("[data-chat-keyword]"),
+    partId: matches[0].value.trim(),
+    label: row.querySelector('[data-p$="|label"]').value.trim(),
+  };
+}
+
+function keywordTargetLabel(target, part){
+  return target.rule_id + " / " + (part?.partId || target.part_id || "未填编号") +
+    (part?.label ? " · " + part.label : "") + " · 命中关键词";
+}
+
+function reconcileKeywordTargets(){
+  for (const change of locatableKeywordChanges) {
+    if (!findPartKeyword(change)) locatableKeywordChanges.delete(change);
+  }
+  refreshKeywordTarget();
+}
+
+function refreshKeywordTarget(){
+  const part = keywordTarget && !keywordTarget.unavailable && findPartKeyword(keywordTarget);
+  if (keywordTarget && !part) keywordTarget.unavailable = true;
+  const chip = $("#chatTarget");
+  if (pressedKeywordAction !== part?.button) {
+    pressedKeywordAction?.setAttribute("aria-pressed", "false");
+    pressedKeywordAction = part?.button;
+    pressedKeywordAction?.setAttribute("aria-pressed", "true");
+  }
+  chip.hidden = !keywordTarget;
+  chip.classList.toggle("unavailable", !!keywordTarget && !part);
+  $("#chatTargetText").textContent = !keywordTarget ? "" : part
+    ? "仅补充：" + keywordTargetLabel(keywordTarget, part)
+    : keywordTargetLabel(keywordTarget) + "：目标不可用，请检查子项编号后重新选择。";
+  $("#chatInput").placeholder = part ? "例如：这里的命中关键词太少了，帮我补充…" : "描述要修改的规则，建议注明编号…";
+  $("#chatSend").disabled = chatPending || (!!keywordTarget && !part);
+}
+
+function clearKeywordTarget(){
+  keywordTarget = null;
+  refreshKeywordTarget();
+}
+
+function selectKeywordTarget(button){
+  const row = button.closest(".part-box");
+  const card = row.closest("details[data-rule-id]");
+  keywordTarget = { rule_id: card.dataset.ruleId, part_id: row.querySelector('[data-p$="|id"]').value.trim() };
+  setChatDockCollapsed(false);
+  refreshKeywordTarget();
+  $("#chatInput").focus();
+}
+
+function switchRulesTab(tabName){
+  $$("#tabNav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  $$(".pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + tabName));
+}
+
+function isKeywordChange(ch){
+  return ch?.part_id && Array.isArray(ch.added);
+}
+
+function changedField(ch){
+  if (isKeywordChange(ch)) return locatableKeywordChanges.has(ch) ? findPartKeyword(ch)?.field : null;
+  return ch?.selector ? $(ch.selector) : null;
+}
+
+function flashChangedField(el){
+  el.classList.remove("chat-filled-flash");
+  void el.offsetWidth;
+  el.classList.add("chat-filled-flash");
+}
+
+function focusChangedField(ch){
+  const el = changedField(ch);
+  if (!el) return false;
+  if (ch.tab) switchRulesTab(ch.tab);
+  const card = el.closest("details[data-rule-id]");
+  if (card) {
+    if (card.hidden) {
+      const scoring = card.closest("#scoringRules");
+      const search = $(scoring ? "#scoreSearch" : "#vetoSearch");
+      search.value = "";
+      filterRuleCards(scoring ? "scoringRules" : "vetoRules", "");
+    }
+    card.open = true;
+  }
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  flashChangedField(el);
+  el.focus({ preventScroll: true });
+  return true;
+}
+
+function appendChatMessage(role, textMsg, changes, undoIdx, context){
+  const log = $("#chatLog");
+  const div = document.createElement("div");
+  div.className = "chat-msg " + (role === "user" ? "user" : "bot");
+  let html = (context ? '<div class="chat-msg-context">' + esc(context) + '</div>' : "") + '<div>' + esc(textMsg) + '</div>';
+  if (changes && changes.length) {
+    html += '<div class="chat-diff-list"><b>已自动填入表单（' + changes.length + ' 项）：</b>' +
+      changes.map((c, ci) => {
+        const summary = Array.isArray(c.added)
+          ? '<b>新增 ' + esc(c.added.join("、")) + '</b>'
+          : '<s>' + esc(c.before) + '</s> → <b>' + esc(c.after) + '</b>';
+        return '<div class="chat-diff-item"><span>' + esc(c.label) + '：' + summary + '</span>' +
+          '<button type="button" class="chat-link" data-jump-change="' + ci + '">定位</button></div>';
+      }).join("") +
+      '<div class="chat-diff-actions"><button type="button" class="chat-link" data-undo-idx="' + undoIdx + '">↩ 撤销本次填表</button>' +
+      '<button type="button" class="chat-link" data-go-sandbox="1">▶ 去沙盒试跑对比</button></div></div>';
+  }
+  div.innerHTML = html;
+  if (changes && changes.length) {
+    div.querySelectorAll("[data-jump-change]").forEach(btn => {
+      btn.onclick = () => {
+        if (!focusChangedField(changes[Number(btn.dataset.jumpChange)])) {
+          btn.textContent = "字段已变更";
+          btn.disabled = true;
+        }
+      };
+    });
+    const undoBtn = div.querySelector("[data-undo-idx]");
+    if (undoBtn) {
+      undoBtn.onclick = () => {
+        const snap = undoSnapshots[Number(undoBtn.dataset.undoIdx)];
+        if (!snap) return;
+        if (snap.revision !== draftRevision) {
+          undoBtn.disabled = true;
+          undoBtn.textContent = "草稿已变更，无法撤销";
+          return;
+        }
+        config = JSON.parse(snap.config);
+        render();
+        markDirty();
+        undoBtn.disabled = true;
+        undoBtn.textContent = "已撤销";
+        $("#status").textContent = "已撤销上一次对话填表修改。";
+      };
+    }
+    const sbBtn = div.querySelector("[data-go-sandbox]");
+    if (sbBtn) sbBtn.onclick = () => switchRulesTab("sandbox");
+  }
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+async function sendChatRuleEdit(msg){
+  const textMsg = String(msg || "").trim();
+  if (!textMsg || chatPending) return;
+  const selected = keywordTarget;
+  const part = selected && !selected.unavailable && findPartKeyword(selected);
+  if (selected && !part) {
+    refreshKeywordTarget();
+    return;
+  }
+  const target = part ? { rule_id: selected.rule_id, part_id: part.partId } : null;
+  try { collect(); } catch (err) {
+    appendChatMessage("bot", "表单尚未就绪，请检查草稿后再试。");
+    return;
+  }
+  $("#chatInput").value = "";
+  appendChatMessage("user", textMsg, null, null, target && keywordTargetLabel(target, part));
+  chatHistory.push({ role: "user", content: textMsg });
+  const sendBtn = $("#chatSend");
+  chatPending = true;
+  refreshKeywordTarget();
+  sendBtn.textContent = "填表中…";
+  const snapshot = JSON.stringify(config);
+  const revision = draftRevision;
+  const request = { message: textMsg, config, history: chatHistory.slice(-6) };
+  if (target) request.keyword_target = target;
+  try {
+    const r = await fetch("/api/rules/chat-edit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(request),
+    }).then(x => x.json());
+    if (!r.ok) throw Error(r.error || "对话填表失败");
+    let undoIdx = -1;
+    if (r.changes && r.changes.length) {
+      if (revision !== draftRevision) {
+        appendChatMessage("bot", "等待期间草稿已修改，本次结果未填入。请确认草稿后重新发送。");
+        return;
+      }
+      if (target && !r.changes.every(c => c.rule_id === target.rule_id &&
+          normalizePartId(c.part_id) === normalizePartId(target.part_id) && Array.isArray(c.added))) {
+        appendChatMessage("bot", "返回的变更与所选补词目标不一致，草稿未修改。");
+        return;
+      }
+      const keepChatFocus = keywordTarget !== selected || !!$("#chatInput").value.trim();
+      config = r.config;
+      if (target && keywordTarget === selected) clearKeywordTarget();
+      render();
+      markDirty();
+      r.changes.forEach((c, i) => {
+        if (isKeywordChange(c) && findPartKeyword(c)) locatableKeywordChanges.add(c);
+        if (i === 0 && !keepChatFocus && focusChangedField(c)) return;
+        const el = changedField(c);
+        if (el) flashChangedField(el);
+      });
+      undoIdx = undoSnapshots.push({ config: snapshot, revision: draftRevision }) - 1;
+    }
+    appendChatMessage("bot", r.reply, r.changes || [], undoIdx);
+    chatHistory.push({ role: "assistant", content: r.reply });
+  } catch (err) {
+    appendChatMessage("bot", "处理失败：" + (err.message || err));
+  } finally {
+    chatPending = false;
+    refreshKeywordTarget();
+    sendBtn.textContent = "自动填表";
+  }
+}
+
+function setChatDockCollapsed(collapsed){
+  $("#rulesWorkspace").classList.toggle("chat-collapsed", collapsed);
+  $("#toggleChatDock").textContent = collapsed ? "打开对话填表" : "隐藏对话填表";
+}
+$("#toggleChatDock").onclick = () => setChatDockCollapsed(!$("#rulesWorkspace").classList.contains("chat-collapsed"));
+$("#clearChatTarget").onclick = () => { clearKeywordTarget(); $("#chatInput").focus(); };
+$$(".chat-chip").forEach(chip => {
+  chip.onclick = () => { clearKeywordTarget(); $("#chatInput").value = chip.dataset.prompt; $("#chatInput").focus(); };
+});
+$("#chatForm").onsubmit = (e) => {
+  e.preventDefault();
+  sendChatRuleEdit($("#chatInput").value);
+};
+$("#chatInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault();
+    $("#chatForm").requestSubmit();
+  }
+});
+
+load().catch(e=>$("#status").textContent="读取失败："+e.message);
+</script>
+</body></html>

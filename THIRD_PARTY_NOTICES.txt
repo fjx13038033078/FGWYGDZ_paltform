@@ -1,0 +1,9 @@
+参考项目：annual-report-financial-analyzer
+来源：https://github.com/RockyproJiang/annual-report-financial-analyzer
+研究版本：b6d971f33b7b173801bd6b507e654171def3805c
+许可：MIT；Copyright (c) 2026 Rocky
+
+本项目借鉴其标题位置划界、逐行几何溯源、按字典归一与单位换算、
+理论值/实际值/差异分层输出的设计。未移植上市公司财务指标和会计勾稽公式。
+工程表的六类归位、续表校验及T1/T3/T4算法为本项目独立实现。
+研究下载副本保留于本地output/reference目录，不参与运行及外发。

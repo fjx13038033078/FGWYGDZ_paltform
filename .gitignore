@@ -1,0 +1,14 @@
+# 本机运行后产生的项目材料和账号，不上传
+output/
+_tool/pdfblocks/private/
+_tool/pdfblocks/backups/
+
+# 密钥。放进 GitHub 后下载的人都能看到
+钥匙.txt
+**/*api_key.txt
+**/*_key.txt
+
+# 编辑器和缓存
+.idea/
+__pycache__/
+*.py[cod]

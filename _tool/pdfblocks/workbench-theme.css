@@ -1,0 +1,41 @@
+/* All modules share the early-batch desk's jade/neutral visual system. */
+html.platform-theme {
+  --bg:#f3f6f3; --surface:#fff; --panel:#fff; --surface-muted:#f7faf7;
+  --ink:#193631; --ink-2:#2d4b42; --sub:#526963; --muted:#526963;
+  --line:#d7e2dc; --line-strong:#bacdc2;
+  --accent:#176457; --accent-hover:#104d44; --accent-2:#104d44; --accent-soft:#edf5ef;
+}
+html.platform-theme body {background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
+html.platform-theme :is(.app-topbar,.tr-subbar,.standalone-header) {background:#fcfdfb;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
+html.platform-theme :is(.standalone-header a,.tr-subbar h1,.brand,.brand-title) {color:var(--ink)}
+html.platform-theme :is(.btn.primary,button.primary,.standalone-header .primary) {background:var(--accent);border-color:var(--accent);color:white;border-radius:7px}
+html.platform-theme :is(.btn.primary:hover,button.primary:hover) {background:var(--accent-hover)}
+html.platform-theme :is(.btn,.tr-source button,input,select,textarea) {border-color:var(--line-strong);border-radius:7px}
+html.platform-theme :is(.btn:not(.primary),.tr-source button) {color:var(--ink-2);background:#fff}
+html.platform-theme :is(a,.link,.tab.on,.tr-source button,.stat strong) {color:var(--accent)}
+html.platform-theme :is(.card,.conversation-item,.au-card,.pre-box,.rules-card,.rule-card) {border-color:var(--line);border-radius:12px;box-shadow:none;background:var(--surface)}
+html.platform-theme :is(.card h2,.card h3,.standalone-title,.au-title,summary) {color:var(--ink)}
+html.platform-theme :is(th,.tr-subject,.tr-ai,pre) {background:#f5f8f4;border-color:var(--line);color:var(--ink-2)}
+html.platform-theme :is(td,.row table,.tr-subject,.stat) {border-color:var(--line)}
+html.platform-theme :is(.tr-muted,small,.status,.tr-status-pill) {color:var(--muted)}
+html.platform-theme .tr-ai {border-left-color:var(--accent)}
+html.platform-theme .stat {background:#f7faf7;box-shadow:none}
+html.platform-theme .tr-subbar {padding:12px clamp(16px,2.4vw,38px);min-height:56px}
+html.platform-theme .tr-subbar~main {max-width:1480px;padding-inline:clamp(16px,2.4vw,38px)}
+html.platform-theme :is(.au-row,.au-sec,.pre-original-process,.review-result-card) {border-color:var(--line)}
+html.platform-theme :is(.au-head,.tp-head,.pre-head) {color:var(--ink)}
+html.platform-theme .au-bar i {background:var(--accent)}
+html.platform-theme .au-stat b,html.platform-theme .segs .sg-rule li,html.platform-theme .segs .pgl {color:var(--accent)}
+html.platform-theme :is(.au-ai,.au-logic,.tp-tree,.tp-diff) {background:#f7faf7;border-color:var(--line)}
+html.platform-theme .tp-row:hover {background:var(--accent-soft)}
+html.platform-theme .pv-mark {background:#fde047;color:#19251e;font-weight:800;line-height:1.8;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html.platform-theme #pvEvidenceNote {max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-bottom:1px solid var(--line)}
+html.platform-theme #pvEvidenceNote strong {font-weight:800}
+html.platform-theme .pv-img-hl {background:rgba(253,224,71,.4);border:2px solid #ca8a04}
+html.platform-theme .pv-img-hl.pv-approx {background:rgba(253,224,71,.12);border:1px dashed #a16207}
+@media(max-width:700px){
+  html.platform-theme .tr-subbar {align-items:flex-start;gap:8px}
+  html.platform-theme .tr-subbar-right {width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  html.platform-theme :is(th,td) {padding:7px 8px}
+  html.platform-theme .card {padding:14px}
+}

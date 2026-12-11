@@ -1,0 +1,5 @@
+# 把本文件复制成「钥匙.txt」，再写成三行。每行是「接口地址 空格 密钥」。
+# 填好的钥匙.txt 不要上传到 GitHub。
+https://example.com/compatible-mode/v1 sk-请换成你的密钥
+https://example.com/compatible-mode/v1 sk-请换成第二把密钥
+https://example.com/compatible-mode/v1 sk-请换成第三把密钥
